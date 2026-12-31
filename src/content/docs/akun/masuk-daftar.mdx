@@ -1,0 +1,91 @@
+---
+title: "Autentikasi: masuk dan daftar"
+description: Alur membuat akun, masuk, captcha pendaftaran, sesi, pemulihan kata sandi, dan perubahan navigasi.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import ScreenshotGallery from '../../../components/ScreenshotGallery.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Autentikasi menghubungkan formulir akun dengan sesi aplikasi. Pengunjung membuka **Kelola → Masuk** untuk login, atau memilih **Daftar** dari halaman Masuk. Setelah login berhasil, aplikasi menyimpan signature dan masa berlaku sesi, memuat menu sesuai permission, lalu kembali ke Beranda.
+
+## Screenshot
+
+<ScreenshotGallery>
+  <Screenshot src="login-mobile.png" alt="Formulir masuk Budaya Indonesia" caption="Masuk memakai nama pengguna dan kata sandi." />
+  <Screenshot src="daftar-mobile.png" alt="Formulir pendaftaran Budaya Indonesia" caption="Daftar dengan email dan verifikasi captcha." />
+</ScreenshotGallery>
+
+## Alur masuk
+
+```mermaid
+sequenceDiagram
+  actor Pengguna
+  participant UI as LoginPage
+  participant Auth as AuthProvider
+  participant API as API publik
+  participant Store as SharedPreferences
+  Pengguna->>UI: Isi nama pengguna dan kata sandi
+  UI->>Auth: login(username, password)
+  Auth->>API: POST /user/login
+  API-->>Auth: signature, refresh_token, expired
+  Auth->>Store: Simpan signature dan expired
+  Auth->>API: Muat menu dengan signature
+  Auth-->>UI: isLoggedIn = true
+  UI->>UI: Kembali ke shell aplikasi
+```
+
+1. Buka tab **Kelola**, lalu tekan **Masuk**.
+2. Masukkan nama pengguna dan kata sandi. Nama pengguna dinormalisasi menjadi huruf kecil sebelum request.
+3. Tekan **Masuk**. Selama request berjalan, provider menandai proses login aktif.
+4. Jika server menolak request, pesan error ditampilkan melalui snackbar. Jika berhasil, halaman kembali ke shell utama.
+
+## Alur daftar
+
+```mermaid
+flowchart TD
+  Start[Halaman Daftar] --> Captcha[Ambil captcha dan token]
+  Captcha --> Form[Isi username, password, ulangi password, email]
+  Form --> Validate{Validasi formulir}
+  Validate -->|Tidak valid| Error[Tampilkan pesan pada field]
+  Error --> Form
+  Validate -->|Valid| Submit[Kirim data dan jawaban captcha]
+  Submit --> Result{Respons API}
+  Result -->|Berhasil| Login[Arahkan ke Masuk]
+  Result -->|Gagal| ApiError[Tampilkan pesan server]
+```
+
+Form pendaftaran mengambil captcha ketika halaman dibuka. Petunjuk UI menyebut nama pengguna 5–25 karakter tanpa spasi atau karakter khusus, kata sandi minimal 8 karakter, email valid, dan kata sandi konfirmasi yang cocok. Captcha dikirim bersama token saat mendaftar. Pendaftaran berhasil menampilkan dialog dan mengarahkan pengguna ke halaman Masuk; aplikasi tidak otomatis membuat sesi login pada langkah daftar.
+
+## Pemulihan kata sandi dan sesi
+
+Tautan **Lupa Kata Sandi?** membuka alur bantuan. Permintaan login yang berhasil menyimpan `signature` dan `expired` lokal. `AuthProvider` memakai signature untuk request terautentikasi, dan status login mengubah tab aplikasi: tab **Tambah Entri** dan **Markah** tersedia setelah login. Logout menghapus signature dan expiry dari penyimpanan lokal.
+
+Kotak **Ingat Saya** tersedia pada UI Masuk, tetapi nilai checkbox tidak diteruskan ke pemanggilan `AuthProvider.login` saat ini. Masa berlaku sesi mengikuti timestamp API; bila timestamp tidak tersedia, provider memakai fallback satu jam.
+
+> **Catatan implementasi:** source saat ini memanggil `debugPrint` untuk signature dan refresh token setelah login, serta jawaban captcha setelah captcha dimuat. Nilai rahasia tersebut sebaiknya tidak dicatat pada log aplikasi yang digunakan untuk rilis.
+
+## Komponen dan data
+
+| Bagian | Tanggung jawab |
+| --- | --- |
+| `LoginPage` | Form username/password, toggle visibilitas password, tautan daftar dan bantuan. |
+| `RegisterPage` | Validasi field, pengambilan captcha, submit pendaftaran, dan dialog hasil. |
+| `AuthProvider` | Status request, error, signature, expiry, status login, dan pemuatan menu. |
+| `api_service_public.dart` | Request login, daftar, captcha, dan bantuan kata sandi. |
+| `SharedPreferences` | Menyimpan signature dan expiry sesi pada perangkat. |
+
+```mermaid
+flowchart LR
+  LoginPage --> AuthProvider
+  RegisterPage --> AuthProvider
+  RegisterPage --> CaptchaAPI[fetchCaptcha]
+  AuthProvider --> PublicAPI[loginUser / registerUser]
+  AuthProvider --> Session[(SharedPreferences)]
+  AuthProvider --> MenuAPI[fetchMenu]
+  MenuAPI --> Shell[Tab sesuai status dan permission]
+```
+
+**Sumber implementasi:** `lib/pages/public/authPage/login_page.dart`, `register_page.dart`, `forgot_password_page.dart`, `lib/utils/auth_provider.dart`, `lib/utils/api_service_public.dart`.
+
+<MermaidEnhancer />

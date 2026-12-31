@@ -1,0 +1,36 @@
+---
+title: Peta dan provinsi
+description: Cara peta beranda dibangun dari GeoJSON dan data warna provinsi, serta cara membuka konteks wilayah.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Peta beranda memperlihatkan bentuk provinsi di Indonesia. Batas wilayah berasal dari GeoJSON lokal, sedangkan warna peta dimuat dari API. Peta ini merupakan navigasi data budaya berdasarkan provinsi; implementasi tersebut tidak menggunakan GPS perangkat.
+
+<Screenshot src="beranda-mobile.png" alt="Peta Indonesia pada beranda Budaya Indonesia" caption="Peta provinsi menjadi pintasan untuk menjelajahi budaya berdasarkan wilayah." />
+
+## Sumber peta
+
+```mermaid
+flowchart LR
+  GeoJSON[Asset 38 provinsi] --> Parse[Parse poligon]
+  Parse --> Render[flutter_map]
+  API[fetchProvinceColors] --> Color[Warna dan data wilayah]
+  Color --> Render
+  Render --> Tap[Pengguna memilih wilayah]
+  Tap --> Province[Halaman atau filter provinsi]
+```
+
+1. Aplikasi membaca batas provinsi dari `assets/38 Provinsi Indonesia - Provinsi.json`.
+2. `HomePage` meminta warna provinsi melalui `fetchProvinceColors`.
+3. Peta menggambar poligon GeoJSON dengan warna yang diterima.
+4. Pemilihan provinsi membuka konteks penjelajahan wilayah melalui halaman/komponen provinsi.
+
+## Jika peta belum lengkap
+
+Peta dapat menunggu request warna walaupun bentuk GeoJSON sudah tersedia. Periksa koneksi dan coba kembali. Daftar provinsi juga bisa dibuka melalui picker yang memakai `fetchProvinces`; hasil daftar tersebut berasal dari layanan API dan bukan hanya daftar lokal.
+
+**Sumber:** `lib/pages/public/home_page.dart`, `lib/widgets/prov_bottom_sheet.dart`, `lib/widgets/province_list_widget.dart`, `lib/utils/api_service_public.dart`, `assets/38 Provinsi Indonesia - Provinsi.json`.
+
+<MermaidEnhancer />

@@ -1,0 +1,55 @@
+---
+title: Pengguna dan tipe pengguna
+description: Pengawasan akun, pemblokiran, role, permission, dan pengelolaan kata sandi.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import ScreenshotGallery from '../../../components/ScreenshotGallery.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Kelompok Pengguna menggabungkan akun CMS, pengawasan pengguna, daftar pengguna terblokir, dan tipe pengguna. Data daftar dipisahkan ke halaman serta model masing-masing.
+
+<ScreenshotGallery>
+  <Screenshot src="cms-pengguna-mobile.png" alt="Daftar pengguna CMS" caption="Pengawasan pengguna." />
+  <Screenshot src="cms-akun-mobile.png" alt="Halaman akun CMS" caption="Profil, aktivitas, entri, dan statistik akun." />
+  <Screenshot src="cms-pengguna-terblokir-mobile.png" alt="Daftar pengguna terblokir CMS" caption="Daftar pengguna yang diblokir." />
+  <Screenshot src="cms-tipe-pengguna-mobile.png" alt="Daftar tipe pengguna CMS" caption="Role dan izin akses." />
+</ScreenshotGallery>
+
+```mermaid
+flowchart TD
+  Menu["Kelompok Pengguna"] --> Accounts["Akun"]
+  Menu --> Monitor["Pengawasan pengguna"]
+  Menu --> Blocked["Pengguna terblokir"]
+  Menu --> Roles["Tipe pengguna"]
+  Accounts --> Profile["Profil, aktivitas, entri, statistik"]
+  Monitor --> Create["Tambah pengguna"]
+  Monitor --> Role["Ubah tipe akun"]
+  Monitor --> Password["Generate / update password"]
+  Roles --> Permissions["Muat daftar permission"]
+  Permissions --> AddRole["Tambah tipe"]
+  Permissions --> EditRole["Sunting tipe"]
+  Permissions --> RemoveRole["Hapus tipe"]
+```
+
+## Modul akun
+
+`AkunPage` menyediakan tab profil, aktivitas, entri, dan statistik. Pengawasan pengguna memakai `PengawasanPenggunaPage`; pengguna terblokir ditampilkan di `PenggunaTerblokirPage`. Tindakan dapat mencakup melihat, menambah akun, mengubah role, mengatur ulang kata sandi, dan menghapus akun bila akses mengizinkan.
+
+## Tipe pengguna dan permission
+
+`PengawasanTipePenggunaPage` menampilkan role. Form tambah/sunting memuat metadata permission dari API, menyusun nilai permission berdasarkan key dan pilihan yang disediakan server, kemudian mengirim perubahan. Hapus role juga memakai endpoint terpisah.
+
+| Operasi | Fungsi service |
+| --- | --- |
+| Daftar role | `fetchTipePengguna` |
+| Metadata permission | `fetchTipePenggunaPermission` |
+| Detail/edit role | `fetchTipePenggunaById`, `suntingTipePengguna` |
+| Buat/hapus role | `tambahTipePengguna`, `hapusTipePengguna` |
+| Buat akun | `tambahPengguna` |
+| Ganti role akun | `updateTipeAkun` |
+| Atur ulang kata sandi | `fetchGeneratedPassword`, `updateUserPassword` |
+
+**Sumber:** `lib/pages/akun_page.dart`, `lib/pages/pengawasan_pengguna_page.dart`, `lib/pages/pengguna_terblokir_page.dart`, `lib/pages/pengawasan_tipe_pengguna_page.dart`, `lib/widgets/tambah_tipe_pengguna.dart`, `lib/widgets/sunting_tipe_pengguna.dart`, `lib/utils/api_service.dart`.
+
+<MermaidEnhancer />

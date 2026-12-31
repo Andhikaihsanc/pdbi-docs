@@ -1,0 +1,47 @@
+---
+title: Detail entri
+description: Membaca metadata, deskripsi, media, berkas, diskusi, dan tindakan pada entri.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Halaman detail adalah tampilan lengkap satu entri budaya. Contoh di bawah memperlihatkan **Ukiran Singa Batak** beserta kategori, daerah, kontributor, deskripsi, media, dan bagian diskusi.
+
+<Screenshot src="detail-entri-mobile.png" alt="Detail entri Ukiran Singa Batak" caption="Detail menampilkan metadata, deskripsi, media, aksi markah, laporan, sunting, dan diskusi." />
+
+## Membaca isi halaman
+
+- **Kategori dan lokasi** memberi konteks jenis budaya serta daerah asal.
+- **Judul dan kontributor** mengenali entri dan pembuatnya.
+- **Deskripsi** memuat informasi utama. Format isi mengikuti data entri.
+- **Galeri/media** membuka gambar atau media lain yang terkait.
+- **Diskusi** menampilkan percakapan dan menyediakan form bila pengguna dapat berpartisipasi.
+- **Statistik** dapat menunjukkan jumlah kunjungan dan diskusi.
+
+```mermaid
+flowchart TD
+  Source[Kartu beranda atau hasil Telusur] --> Open[Buka detail dengan ID entri]
+  Open --> Fetch[Ambil data detail dari API]
+  Fetch --> Render[Render metadata, deskripsi, media, diskusi]
+  Render --> Bookmark[Tambah atau hapus Markah]
+  Render --> Report[Kirim laporan]
+  Render --> Discussion[Baca atau tambah diskusi]
+  Render --> Edit[Sunting jika diizinkan]
+```
+
+## Markah dan laporan
+
+Ikon **Markah** menyimpan atau menghapus entri pada daftar akun. Statusnya mengikuti data markah yang dimuat aplikasi; daftar lengkap tersedia pada [halaman Markah](/akun/markah/). Tindakan **Laporkan** membuka formulir untuk memilih atau menjelaskan masalah. Laporan diteruskan ke antrean CMS.
+
+## Media dan diskusi
+
+Ketuk media untuk membuka viewer yang sesuai dengan jenisnya, misalnya gambar, video, audio, atau dokumen. Ketersediaan bergantung pada lampiran entri. Bagian diskusi berada dalam konteks entri yang sama; pesan yang dikirim dapat ditinjau melalui modul CMS Diskusi.
+
+## Sunting entri
+
+Tindakan sunting hanya tersedia jika status akun dan permission mengizinkannya. Perubahan masuk ke form sunting; tampilan dan field dapat bergantung pada tipe entri.
+
+**Sumber implementasi:** `lib/widgets/detail_entri_page.dart`, `lib/models/detail_entri_model.dart`, `lib/widgets/panel_diskusi_bottom_sheet.dart`, `lib/widgets/formulir_laporan_bottom_sheet.dart`, `lib/utils/api_service.dart`.
+
+<MermaidEnhancer />

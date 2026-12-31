@@ -1,0 +1,28 @@
+---
+title: Permission CMS
+description: Memahami permission menu, permission tindakan, dan hubungan keduanya pada UI CMS.
+---
+
+Menu Kelola dimuat setelah sesi tersedia. `AuthProvider` meminta menu dari backend dan mempertahankan item yang diizinkan. Response halaman CMS juga dapat membawa permission tindakan tersendiri.
+
+```mermaid
+flowchart TD
+  Login[Signature sesi] --> Menu[fetchMenu]
+  Menu --> Allowed[Filter has_permission]
+  Allowed --> Nav[Menu Kelola]
+  Nav --> Page[Halaman CMS]
+  Page --> Actions[Permission tindakan dari data]
+  Actions --> UI[Tampilkan aksi yang diizinkan]
+```
+
+## Jenis izin
+
+| Lapisan | Contoh | Dampak |
+| --- | --- | --- |
+| Menu | `dasbor`, `pengawasan_entri_list`, `akun`, `doodle_form` | Menentukan item Kelola yang muncul. |
+| Tindakan | `pengawasan_entri_sunting`, `pengawasan_entri_stat`, `bulk_import_entri` | Mengatur tombol/aksi dalam page. |
+| Data | Permission yang menyertai response tertentu | Dapat berbeda antar daftar dan item. |
+
+UI menyembunyikan atau menonaktifkan tindakan sesuai data izin. Backend tetap harus melakukan pemeriksaan akses saat request diterima. Akun yang login tidak otomatis memiliki seluruh permission.
+
+**Sumber:** `lib/utils/auth_provider.dart`, `lib/pages/private/settings_page.dart`, halaman `lib/pages/pengawasan_*.dart`, `lib/utils/api_service.dart`.

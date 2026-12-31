@@ -1,0 +1,21 @@
+---
+title: Pemecahan masalah
+description: Pemeriksaan awal untuk startup, API, autentikasi, media, diagram dokumentasi, dan build.
+---
+
+Mulai dari pesan yang terlihat, lalu cocokkan dengan subsistem terkait. Jangan memasukkan signature, password, captcha answer, atau header API ke laporan masalah.
+
+| Gejala | Pemeriksaan awal |
+| --- | --- |
+| Aplikasi tidak melewati startup | Periksa terms/privacy, onboarding, dan log Flutter. |
+| Data publik kosong | Periksa koneksi, `API_DOMAIN`, response endpoint, dan filter aktif. |
+| Tab private tidak muncul | Periksa status login serta signature/expiry; login tidak otomatis memberi akses semua menu CMS. |
+| Menu CMS kosong | Pastikan menu API berhasil dimuat dan akun memiliki permission menu. |
+| Media gagal dibuka | Periksa URL file, format, koneksi, dan permission perangkat. |
+| Screenshot docs berupa placeholder | Cocokkan nama di `<Screenshot src>` dengan file pada `public/screenshots/`. |
+| Diagram Mermaid berupa blok kode | Restart server Astro, muat ulang halaman, lalu periksa error module/script di browser. |
+| Build Flutter gagal | Jalankan `flutter pub get`, cek toolchain Flutter/Xcode/Android SDK, dan baca error pertama. |
+
+## Melaporkan masalah
+
+Sertakan perangkat/OS, route, langkah reproduksi, hasil yang diharapkan, hasil aktual, dan log yang sudah dibersihkan dari data sensitif. Hubungkan laporan dengan [panduan pemeriksaan](/panduan/pemeriksaan/).

@@ -1,0 +1,39 @@
+---
+title: Menyunting entri
+description: Memuat entri yang dipilih, membangun kembali field sesuai tipe, dan mengirim perubahan.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Sunting entri membuka `SuntingEntriPage` dengan item yang dipilih. Halaman membaca field berdasarkan tipe entri, data elemen, provinsi, serta detail entri sebelum menyiapkan form. Tindakan penyuntingan pada CMS bergantung pada permission.
+
+## Alur pemuatan dan penyimpanan
+
+```mermaid
+sequenceDiagram
+  actor Admin as Pengelola
+  participant List as Daftar pengawasan
+  participant Edit as SuntingEntriPage
+  participant API as API CMS
+  Admin->>List: Pilih Sunting
+  List->>Edit: Kirim entri terpilih
+  Edit->>API: Ambil definisi field/elemen/provinsi/detail
+  API-->>Edit: Data dan metadata form
+  Admin->>Edit: Ubah field dan lampiran
+  Edit->>API: updateEntry
+  API-->>Edit: Hasil perubahan
+  Edit-->>List: Tutup dan muat ulang daftar
+```
+
+## Langkah pengelola
+
+1. Buka **CMS → Pengawasan Entri** dan pilih entri.
+2. Gunakan tindakan sunting yang tersedia pada item.
+3. Periksa kembali data awal, isi field, dan lampiran. Sebagian field disusun dari definisi tipe entri.
+4. Simpan perubahan dan tunggu hasil dari server.
+
+Formulir sunting memuat definisi field serta detail yang ada agar nilai lama dapat ditampilkan. Jika field tidak muncul, periksa apakah tipe entri dan request metadata berhasil dimuat.
+
+**Sumber:** `lib/pages/sunting_entri_page.dart`, `lib/pages/pengawasan_entri_page.dart`, `lib/utils/api_service.dart`, `lib/widgets/field_widgets.dart`.
+
+<MermaidEnhancer />

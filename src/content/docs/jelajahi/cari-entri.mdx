@@ -1,0 +1,46 @@
+---
+title: Cari entri
+description: Menggunakan kata kunci, filter budaya, pagination, dan kartu hasil Telusur.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Tab **Telusur** mencari entri dalam koleksi Budaya Indonesia. Pencarian menerima kata kunci dan filter; hasil ditampilkan sebagai kartu yang dapat dibuka ke halaman detail.
+
+<Screenshot src="telusur-mobile.png" alt="Layar Telusur untuk pencarian entri budaya" caption="Gunakan kata kunci dan filter untuk mempersempit daftar hasil." />
+
+## Alur pencarian
+
+```mermaid
+flowchart LR
+  User[Pengguna] --> Query[Masukkan kata kunci]
+  Query --> Filters[Pilih filter opsional]
+  Filters --> Request[SearchPage menyusun query]
+  Request --> API[GET /search]
+  API --> Results[Daftar hasil berpaginasi]
+  Results -->|Ubah query/filter| Request
+  Results -->|Pilih kartu| Detail[Detail entri]
+```
+
+1. Buka **Telusur** dan isi kata kunci. Pengguna juga dapat membuka pencarian tanpa kata kunci untuk menelusuri daftar.
+2. Atur filter provinsi, elemen budaya, atau jenis media bila kontrol tersebut tersedia.
+3. Tinjau kartu hasil dan buka entri yang sesuai. Gunakan kontrol halaman untuk melanjutkan hasil.
+4. Ubah atau hapus filter untuk memperluas pencarian.
+
+## Parameter pencarian
+
+Request yang dibangun halaman dapat memuat `q`, `id_provinsi`, `id_element`, `has_image`, `has_audio`, `has_video`, `has_pdf`, `page`, dan `per_page`. Pilihan filter digabung dengan keyword; bila filter diubah, daftar dimuat ulang dan pagination kembali menyesuaikan query baru.
+
+| Kebutuhan | Cara mempersempit |
+| --- | --- |
+| Ingat nama/judul | Isi kata kunci yang paling khas. |
+| Ingin melihat daerah tertentu | Pilih provinsi. |
+| Menjelajah kategori | Pilih elemen budaya. |
+| Membutuhkan format tertentu | Aktifkan filter gambar, audio, video, atau PDF. |
+
+Hasil bergantung pada data server dan filter aktif. Jika kosong, periksa ejaan, hapus filter satu per satu, atau gunakan kata kunci lebih umum.
+
+**Sumber implementasi:** `lib/pages/public/search_page.dart`, `lib/utils/api_service_public.dart`, `lib/models/lihat_entri_model.dart`.
+
+<MermaidEnhancer />

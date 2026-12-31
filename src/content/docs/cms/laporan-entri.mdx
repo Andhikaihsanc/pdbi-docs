@@ -1,0 +1,34 @@
+---
+title: Laporan entri
+description: Meninjau laporan, melihat rincian, dan menyelesaikan laporan entri.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Laporan yang diajukan dari halaman detail masuk ke area laporan CMS. `LaporanEntriPage` memuat daftar, sedangkan detail laporan dapat dibuka pada bottom sheet khusus.
+
+<Screenshot src="cms-laporan-entri-mobile.png" alt="Daftar laporan entri CMS" caption="Daftar laporan dan status tindak lanjut." />
+
+```mermaid
+flowchart TD
+  DetailPublik["Pengguna melaporkan entri"] --> CreateReport["createLaporanEntri"]
+  CreateReport --> Queue["Daftar laporan CMS"]
+  Queue --> Fetch["fetchLaporanEntry"]
+  Fetch --> Open["DetailLaporanEntriBottomSheet"]
+  Open --> Resolve["resolveLaporanEntri"]
+  Resolve --> Updated["Status laporan diperbarui"]
+```
+
+## Alur pemeriksaan
+
+1. Buka laporan dari menu Kelola.
+2. Tinjau alasan dan detail entri yang dilaporkan.
+3. Gunakan tindakan penyelesaian yang disediakan API.
+4. Muat ulang atau periksa status laporan setelah request selesai.
+
+Pembuatan laporan publik memakai `/cms/entry/{eid}/laporkan`. Daftar, detail, dan penyelesaian laporan memakai fungsi CMS terpisah. Istilah status akhir mengikuti response backend.
+
+**Sumber:** `lib/pages/laporan_entri_page.dart`, `lib/widgets/detail_laporan_entri_bottom_sheet.dart`, `lib/widgets/formulir_laporan_bottom_sheet.dart`, `lib/utils/api_service.dart`.
+
+<MermaidEnhancer />

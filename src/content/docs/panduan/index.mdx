@@ -1,0 +1,25 @@
+---
+title: Panduan pengembangan
+description: Jalur kerja untuk menjalankan, mengubah, dan memeriksa aplikasi Budaya Indonesia.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Bagian ini berisi langkah kerja yang dapat dipakai saat menjalankan PDBI di perangkat atau mengubah source. Mulai dengan prasyarat Flutter pada [Mulai cepat](/mulai/quick-start/), lalu pilih panduan yang sesuai.
+
+```mermaid
+flowchart LR
+  Setup[Siapkan toolchain] --> Run[Jalankan di perangkat]
+  Run --> Change[Ubah fitur]
+  Change --> Check[Analisis dan pemeriksaan]
+  Check --> Build[Build untuk target]
+```
+
+| Panduan | Kapan dibuka |
+| --- | --- |
+| [Jalankan pada perangkat](./menjalankan-perangkat/) | Menghubungkan simulator/emulator atau perangkat fisik. |
+| [Menambah fitur](./menambah-fitur/) | Mengikuti struktur page, provider, API service, dan model. |
+| [Pemeriksaan perubahan](./pemeriksaan/) | Memeriksa kode dan alur utama sebelum mengirim perubahan. |
+| [Build dan distribusi](/referensi/platform-build/) | Memilih target build dan memeriksa konfigurasi platform. |
+
+<MermaidEnhancer />

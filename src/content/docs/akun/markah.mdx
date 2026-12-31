@@ -1,0 +1,44 @@
+---
+title: Markah
+description: Menyimpan, mencari, membuka, dan menghapus entri favorit dari daftar akun.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+**Markah** adalah daftar entri yang disimpan oleh akun. Pada contoh screenshot, daftar berisi beberapa entri termasuk Ukiran Singa Batak. Halaman menyediakan kolom pencarian untuk menemukan entri yang telah disimpan.
+
+<Screenshot src="markah-mobile.png" alt="Daftar Markah berisi entri tersimpan" caption="Daftar Markah menampilkan kartu entri yang telah disimpan oleh akun." />
+
+## Menyimpan entri
+
+1. Buka sebuah entri dari Beranda atau Telusur.
+2. Tekan ikon markah pada halaman detail.
+3. Buka tab **Markah** dan pastikan kartu entri muncul.
+
+```mermaid
+sequenceDiagram
+  actor User as Pengguna login
+  participant Detail as Detail entri
+  participant API as API Markah
+  participant List as Halaman Markah
+  User->>Detail: Tekan ikon markah
+  Detail->>API: Tambah/hapus markah dengan signature
+  API-->>Detail: Status perubahan
+  User->>List: Buka tab Markah
+  List->>API: Ambil daftar markah
+  API-->>List: Data entri tersimpan
+  List->>List: Buka detail berdasarkan ID
+```
+
+## Menemukan dan membuka item
+
+Gunakan kolom **Cari Budaya** untuk menyaring daftar berdasarkan judul. Ketuk kartu untuk membuka detail. Halaman memuat rincian entri berdasarkan ID item markah; kartu dan detail karena itu dapat memerlukan request terpisah.
+
+## Menghapus markah
+
+Tekan ikon markah lagi dari detail untuk menghapusnya. Kembali ke daftar atau muat ulang untuk memastikan item tidak lagi muncul. Fitur membutuhkan sesi aktif; ketika belum login, aplikasi meminta pengguna masuk.
+
+**Sumber implementasi:** `lib/pages/private/bookmark_page.dart`, `lib/widgets/detail_entri_page.dart`, `lib/utils/api_service.dart`, `lib/utils/auth_provider.dart`.
+
+<MermaidEnhancer />

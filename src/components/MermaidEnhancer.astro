@@ -1,0 +1,77 @@
+<span class="mermaid-enhancer" aria-hidden="true"></span>
+<script>
+  import mermaid from 'mermaid';
+
+  let rendering = false;
+  const renderDiagrams = async () => {
+    if (rendering) return;
+    const blocks = [...document.querySelectorAll<HTMLElement>('pre[data-language="mermaid"]')];
+    if (!blocks.length) return;
+    rendering = true;
+    const pending: HTMLElement[] = [];
+    for (const block of blocks) {
+      if (block.dataset.diagramReady) continue;
+      // Expressive Code wraps each source line in its own element. Reading
+      // textContent directly removes those boundaries and turns Mermaid into
+      // one malformed, very long line.
+      const lines = [...block.querySelectorAll<HTMLElement>('.ec-line')];
+      const chart = lines.length
+        ? lines.map((line) => line.textContent ?? '').join('\n').trim()
+        : (block.querySelector('code')?.textContent ?? block.textContent ?? '').trim();
+      const diagram = document.createElement('div');
+      diagram.className = 'mermaid';
+      diagram.dataset.chart = chart;
+      diagram.textContent = chart;
+      const codeFrame = block.closest('.expressive-code');
+      if (codeFrame) codeFrame.replaceWith(diagram);
+      else block.replaceWith(diagram);
+      pending.push(diagram);
+    }
+    if (!pending.length) return;
+    const dark = document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: dark ? 'dark' : 'neutral',
+      flowchart: { useMaxWidth: true, curve: 'basis', nodeSpacing: 24, rankSpacing: 36 },
+      sequence: { useMaxWidth: true, wrap: true, actorMargin: 20, messageMargin: 22, diagramMarginX: 12, diagramMarginY: 12 },
+    });
+    try {
+      await mermaid.run({ nodes: pending });
+      pending.forEach((diagram) => {
+        const svg = diagram.querySelector<SVGSVGElement>('svg');
+        const viewWidth = svg?.viewBox.baseVal.width ?? 0;
+        const availableWidth = Math.max(320, diagram.clientWidth - 32);
+        if (svg && viewWidth > 0) {
+          // Preserve the diagram's natural size when it fits; scale wider charts
+          // to the reading column so small charts do not get stretched.
+          svg.style.width = `${Math.min(viewWidth, availableWidth)}px`;
+          svg.style.maxWidth = '100%';
+          svg.style.height = 'auto';
+        }
+        diagram.dataset.diagramReady = 'true';
+      });
+    } catch (error) {
+      pending.forEach((diagram) => {
+        const message = document.createElement('p');
+        message.className = 'diagram-error';
+        message.textContent = 'Diagram tidak dapat dirender. Muat ulang halaman untuk mencoba lagi.';
+        diagram.replaceWith(message);
+      });
+      console.error('Mermaid render error', error);
+    } finally {
+      rendering = false;
+    }
+  };
+
+  // Starlight can replace page content during client-side navigation. Observe
+  // inserted MDX code blocks as well as the standard Astro lifecycle events.
+  const observer = new MutationObserver(() => {
+    if (document.querySelector('pre[data-language="mermaid"]')) void renderDiagrams();
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', renderDiagrams);
+  document.addEventListener('astro:page-load', renderDiagrams);
+  window.addEventListener('load', renderDiagrams);
+  void renderDiagrams();
+</script>

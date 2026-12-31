@@ -1,0 +1,20 @@
+---
+title: Tumpukan teknologi
+description: Paket Flutter yang membentuk UI, state, API, media, peta, dan monetisasi.
+---
+
+Versi paket yang tepat berada pada `pubspec.yaml` dan lockfile. Tabel ini mengelompokkan dependency berdasarkan pemakaian agar mudah ditelusuri.
+
+| Area | Paket penting | Tanggung jawab |
+| --- | --- | --- |
+| UI/responsive | Flutter, `flutter_screenutil`, `flutter_svg` | Widget, ukuran lintas layar, dan icon SVG. |
+| State dan penyimpanan | `provider`, `shared_preferences` | State akun/subscription dan preferensi lokal. |
+| HTTP dan konten | `http`, `flutter_html`, `html`, `flutter_quill` | Request backend, render HTML, dan editor rich text. |
+| Peta/statistik | `flutter_map`, `flutter_map_geojson`, `latlong2`, `fl_chart` | Peta provinsi dan grafik statistik. |
+| Media/file | `image_picker`, `file_picker`, `camera`, audio/video/PDF packages, `open_file` | Pemilihan, capture, playback, dan membuka dokumen. |
+| Monetisasi | `google_mobile_ads`, `in_app_purchase` dan platform packages | Ads dan subscription. |
+| Platform helper | `url_launcher`, `path_provider`, `upgrader` | Membuka URL, lokasi file, dan pemberitahuan versi baru. |
+
+Dependency tidak otomatis berarti fitur sudah dikonfigurasi pada setiap platform. Cocokkan pemakaian dengan source Dart dan metadata Android/iOS.
+
+**Sumber:** `pubspec.yaml`, `lib/main.dart`, folder `lib/utils/`, `lib/widgets/`.

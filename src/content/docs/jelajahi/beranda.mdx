@@ -1,0 +1,44 @@
+---
+title: Beranda
+description: Memahami peta Indonesia, entri terbaru, pilihan editorial, dan navigasi beranda.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Beranda adalah titik masuk untuk menjelajahi koleksi budaya. Halaman menggabungkan peta Indonesia, carousel **Entri Terbaru**, dan **Entri Terpilih**. Kartu membuka detail entri; peta membantu berpindah ke konteks wilayah.
+
+<Screenshot src="beranda-mobile.png" alt="Beranda Budaya Indonesia berisi peta dan kartu entri" caption="Peta dan kartu entri terbaru serta pilihan tampil dalam satu halaman yang dapat digulir." />
+
+## Bagian layar
+
+| Bagian | Fungsi |
+| --- | --- |
+| Peta Indonesia | Memvisualisasikan sebaran entri budaya per provinsi. Sentuh wilayah untuk melihat konteks daerah. |
+| Entri Terbaru | Menampilkan kartu entri yang baru diterbitkan. **Lihat Semua** membawa pengguna ke daftar lebih luas. |
+| Entri Terpilih | Menampilkan pilihan budaya yang ditonjolkan pada beranda. |
+| Navigasi bawah | Berpindah antara Beranda, Telusur, Tambah Entri (login), Markah (login), dan Kelola. |
+
+```mermaid
+flowchart TD
+  Open[Beranda dibuka] --> Map[Ambil data peta dan provinsi]
+  Open --> Latest[Ambil entri terbaru]
+  Open --> Featured[Ambil entri pilihan]
+  Map --> TapRegion[Pilih provinsi]
+  TapRegion --> Search[Telusur dengan filter wilayah]
+  Latest --> Card[Ketuk kartu entri]
+  Featured --> Card
+  Card --> Detail[Halaman detail entri]
+```
+
+## Membuka entri
+
+Ketuk kartu untuk membuka detail. Kartu merangkum judul, kategori/lokasi, cuplikan deskripsi, gambar, dan kontributor jika tersedia. Data media dapat berbeda untuk tiap entri. Untuk mencari dengan kata kunci atau filter, gunakan [Telusur](/jelajahi/cari-entri/).
+
+## Jika konten belum terlihat
+
+Peta, daftar terbaru, dan pilihan dimuat dari layanan API. Koneksi lambat dapat membuat bagian-bagian tersebut selesai pada waktu berbeda. Gulir untuk melihat bagian bawah dan gunakan Telusur sebagai jalur alternatif saat mengetahui nama atau daerah entri.
+
+**Sumber implementasi:** `lib/pages/public/home_page.dart`, `lib/pages/public/list_entry_page.dart`, `lib/pages/navigator/home_navigator.dart`, `lib/utils/api_service_public.dart`.
+
+<MermaidEnhancer />

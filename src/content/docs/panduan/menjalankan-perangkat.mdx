@@ -1,0 +1,32 @@
+---
+title: Menjalankan pada perangkat
+description: Menyiapkan Flutter, memilih simulator atau perangkat, dan menjalankan PDBI.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Untuk menjalankan aplikasi, gunakan Flutter SDK yang memenuhi batas pada `pubspec.yaml`, lalu siapkan target Android atau iOS. Pada macOS, target iOS membutuhkan Xcode dan CocoaPods.
+
+```mermaid
+flowchart TD
+  Check[Flutter dan SDK platform tersedia] --> Devices[flutter devices]
+  Devices --> Target[Pilih simulator/perangkat]
+  Target --> Deps[flutter pub get]
+  Deps --> Run[flutter run -d ID]
+  Run --> Config{API bisa dijangkau?}
+  Config -->|Ya| App[Aplikasi berjalan]
+  Config -->|Tidak| CheckConfig[Periksa API_DOMAIN, jaringan, dan backend]
+```
+
+## Langkah umum
+
+1. Dari root `pdbi_mobile`, jalankan `flutter pub get`.
+2. Jalankan `flutter devices` dan pastikan simulator/perangkat terdeteksi.
+3. Gunakan `flutter run -d <device-id>` untuk target tertentu, atau `flutter run` untuk pilihan default.
+4. Jika backend berbeda, tentukan `API_DOMAIN` melalui `--dart-define` sesuai panduan [Environment](/referensi/environment/).
+
+Jangan membagikan log yang berisi token sesi, signature, atau data akun. Perilaku API memerlukan jaringan yang dapat menjangkau host yang disetel.
+
+**Sumber:** `pubspec.yaml`, `lib/utils/app_config.dart`, `lib/main.dart`.
+
+<MermaidEnhancer />

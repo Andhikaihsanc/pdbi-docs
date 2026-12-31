@@ -1,0 +1,32 @@
+---
+title: Menambah fitur
+description: Pola implementasi PDBI dari navigasi sampai request API dan model.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Fitur baru sebaiknya mengikuti pemisahan yang dipakai source saat ini: route dan page untuk layar, widget untuk bagian UI yang dapat dipakai ulang, provider untuk state lintas halaman, service untuk request, dan model untuk response yang terstruktur.
+
+```mermaid
+flowchart LR
+  Route[Navigasi] --> Page[Page / widget]
+  Page --> Provider[Provider bila state lintas layar]
+  Page --> Service[API service]
+  Service --> Model[Model response]
+  Model --> UI[State dan tampilan]
+```
+
+## Urutan kerja
+
+1. Tentukan entry point pada navigator yang sesuai (`home`, `manage`, atau `settings`).
+2. Buat page/widget di folder yang cocok dan gunakan `ResponsiveWrapper`/helper ukuran jika layar perlu responsif.
+3. Jika membutuhkan data, tambahkan fungsi di service yang tepat: publik atau authenticated/CMS.
+4. Petakan JSON menjadi model bila struktur response dipakai lebih dari satu tempat.
+5. Tambahkan loading, empty, success, dan error state. Periksa permission sebelum menampilkan tindakan CMS.
+6. Jalankan pemeriksaan pada [Panduan pemeriksaan](./pemeriksaan/) dan pastikan route dapat dibuka dari UI.
+
+Hindari menaruh header autentikasi atau parsing backend yang sama berulang kali di widget. Ikuti helper pada service yang sudah ada.
+
+**Sumber:** `lib/pages/`, `lib/widgets/`, `lib/utils/api_service.dart`, `lib/utils/api_service_public.dart`, `lib/models/`.
+
+<MermaidEnhancer />

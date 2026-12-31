@@ -1,0 +1,47 @@
+---
+title: Membuat entri
+description: Memilih tipe, mengisi field dinamis, melampirkan media, dan mengirim kontribusi budaya.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Tab **Tambah Entri** tersedia bagi pengguna yang sudah masuk. Form tidak memakai satu susunan field tetap: aplikasi mengambil tipe entri dan field berdasarkan tipe yang dipilih, lalu membangun form yang sesuai.
+
+<Screenshot src="tambah-entri-mobile.png" alt="Formulir tambah entri Budaya Indonesia" caption="Isi form sesuai tipe entri; field dan lampiran dapat berbeda berdasarkan pilihan." />
+
+## Alur membuat entri
+
+```mermaid
+sequenceDiagram
+  actor User as Kontributor
+  participant Page as CreateEntryPage
+  participant API as API/CMS
+  User->>Page: Buka Tambah Entri
+  Page->>API: Ambil tipe entri
+  API-->>Page: Daftar tipe
+  User->>Page: Pilih tipe
+  Page->>API: Ambil field untuk tipe
+  API-->>Page: Definisi field
+  User->>Page: Isi informasi dan lampiran
+  Page->>Page: Validasi field yang diwajibkan
+  Page->>API: Kirim entri dan file
+  API-->>Page: Hasil submit/status
+```
+
+1. Buka tab **Tambah Entri** dan pilih tipe yang paling sesuai dengan materi.
+2. Isi judul, deskripsi, lokasi, kategori, dan field khusus yang tampil.
+3. Tambahkan media atau berkas bila mendukung isi entri. Preview lampiran sebelum mengirim.
+4. Periksa field wajib, lalu kirim form. Tunggu pesan hasil request sebelum meninggalkan halaman.
+
+## Field dan lampiran
+
+`CreateEntryPage` memuat tipe melalui `fetchEntryType`, lalu field tipe melalui `fetchEntryTypeFields`. Widget field menangani tipe input yang berbeda; media memakai pemilih perangkat/camera sesuai format. Field yang tampil ditentukan metadata server, jadi jangan mengasumsikan semua tipe memiliki daftar isian yang sama.
+
+## Status dan penyuntingan
+
+Server menentukan hasil dan status kontribusi. Untuk kontribusi yang sudah ada, alur sunting membuka halaman edit dengan data entri terpilih dan field terkait. Jika request gagal, periksa pesan aplikasi, koneksi, dan apakah sesi masih berlaku.
+
+**Sumber implementasi:** `lib/pages/private/create_entry_page.dart`, `lib/pages/sunting_entri_page.dart`, `lib/widgets/field_widgets.dart`, `lib/widgets/create_entry_bottom_sheet.dart`, `lib/utils/api_service.dart`.
+
+<MermaidEnhancer />

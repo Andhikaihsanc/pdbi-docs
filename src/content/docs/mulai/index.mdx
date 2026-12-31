@@ -1,0 +1,53 @@
+---
+title: Mulai
+description: Peta menyeluruh arsitektur, fitur, CMS, dan alur kerja aplikasi Budaya Indonesia.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Dokumentasi ini menjelaskan aplikasi Flutter **Budaya Indonesia (PDBI)** dari alur pengguna sampai implementasi CMS. Keterangan diambil dari struktur route, halaman, provider, service API, model, dan konfigurasi platform di repository `pdbi_mobile`.
+
+## Peta aplikasi
+
+```mermaid
+flowchart TD
+  Start["Aplikasi dibuka"] --> Consent["Persetujuan dan onboarding"]
+  Consent --> Public["Mode publik"]
+  Consent --> Session{"Session masih berlaku?"}
+  Session -->|Ya| Private["Mode login"]
+  Session -->|Tidak| Public
+  Public --> Explore["Beranda dan Telusur"]
+  Public --> Auth["Masuk atau daftar"]
+  Auth --> Private
+  Private --> Create["Tambah Entri"]
+  Private --> Bookmark["Markah"]
+  Private --> Manage["Kelola"]
+  Manage --> Permission{"Menu dari permission API"}
+  Permission --> CMS["Dasbor, entri, pengguna, berkas, sistem"]
+```
+
+Tampilan Kelola mengikuti menu yang dikirim server. Akun login belum tentu memiliki akses ke semua menu CMS.
+
+## Jalur dokumentasi
+
+| Bagian | Isi |
+| --- | --- |
+| [Mulai cepat](./quick-start/) | Prasyarat, setup Flutter, environment, dan menjalankan aplikasi. |
+| [Arsitektur](./arsitektur-teknis/) | Lapisan UI, provider, service API, model, dan navigasi bersarang. |
+| [Alur startup](./alur-startup-dan-route/) | Persetujuan, onboarding, pemulihan session, serta inisialisasi native. |
+| [Struktur proyek](./struktur-proyek/) | Lokasi file fitur dan tanggung jawab tiap folder. |
+| [Peta fitur](../fitur/) | Hubungan halaman publik, akun, dan CMS. |
+| [Peta CMS](../cms/) | Menu, permission, rute, dan alur operasional pengelolaan. |
+| [Integrasi](../integrasi/) | API, sesi, media, berkas, peta, dan layanan perangkat. |
+| [Panduan pengembangan](../panduan/) | Menjalankan, mengubah, dan memeriksa aplikasi. |
+| [Referensi teknis](../referensi/) | Konfigurasi, dependency, model, dan permission. |
+| [Konsep aplikasi](../konsep/) | State, jaringan, error, serta layout responsif. |
+
+## Cara membaca catatan
+
+- Nama file dan route mengikuti kode yang ada saat dokumentasi dibuat.
+- Isi menu bersifat dinamis karena permission diterima dari API.
+- Endpoint ditulis sebagai path tanpa nilai rahasia atau kredensial.
+- Screenshot yang tersedia ditampilkan pada halaman fitur terkait; daftar capture ada di `public/screenshots/`.
+
+<MermaidEnhancer />

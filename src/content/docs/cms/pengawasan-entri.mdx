@@ -1,0 +1,45 @@
+---
+title: Pengawasan entri
+description: Alur pemeriksaan, penyuntingan, status, statistik, import, dan export entri.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+`PengawasanEntriPage` mengambil hasil berpaginasi melalui `fetchPengawasanEntri`. Data halaman membawa daftar entri dan permission tindakan. Dari daftar, route dapat membuka detail CMS, statistik, atau formulir sunting.
+
+<Screenshot src="cms-pengawasan-entri-mobile.png" alt="Daftar pengawasan entri CMS" caption="Daftar entri CMS dengan filter dan tindakan sesuai permission akun." />
+
+```mermaid
+flowchart TD
+  List["Daftar pengawasan"] --> Query["Filter dan pagination"]
+  Query --> API["fetchPengawasanEntri"]
+  API --> Result["PagedEntriPengawasan + permissions"]
+  Result --> View["Lihat entri"]
+  Result --> Edit["Sunting entri"]
+  Result --> Stats["Statistik entri"]
+  Result --> Import["Import template / berkas"]
+  Result --> Export["Export dan progress"]
+```
+
+## Tindakan dari daftar
+
+| Tindakan | Permission/dukungan di UI | Tujuan |
+| --- | --- | --- |
+| Lihat | `pengawasan_entri_list` | `/lihatEntri` dengan item terpilih. |
+| Sunting | `pengawasan_entri_sunting` | `/suntingEntri` dengan item. |
+| Statistik | `pengawasan_entri_stat` | `/statEntri` untuk statistik entri. |
+| Import massal | `bulk_import_entri` | Bottom sheet import; template dapat diunduh. |
+| Export | Operasi export service dan polling progress | Menghasilkan file daftar entri. |
+
+## Alur data dan operasi
+
+Halaman menggunakan pagination/filter dari `PagedEntriPengawasan`. Detail dan statistik dibaca dari endpoint CMS terpisah. Form sunting memuat `SuntingEntriPage`; operasi status entri juga tersedia pada service.
+
+Import memakai `/cms/entry/import`; template memakai `/cms/entry/download-template`. Export memakai endpoint export yang mengembalikan URL/response dan pemeriksaan progress melalui `/cms/entry/export/progress`.
+
+<Screenshot src="cms-entri-import-export.png" alt="Dialog import atau export entri" caption="Slot dialog import/export; elemen persis mengikuti permission akun." />
+
+**Sumber:** `lib/pages/pengawasan_entri_page.dart`, `lib/widgets/pengawasan_entri_bottom_sheet.dart`, `lib/widgets/import_entri_bottom_sheet.dart`, `lib/pages/lihat_entri_page.dart`, `lib/pages/sunting_entri_page.dart`, `lib/pages/stat_entri_page.dart`, `lib/utils/api_service.dart`.
+
+<MermaidEnhancer />

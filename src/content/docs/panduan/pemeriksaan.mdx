@@ -1,0 +1,40 @@
+---
+title: Pemeriksaan perubahan
+description: Pemeriksaan source dan skenario manual yang berguna sebelum perubahan digabungkan.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Pemeriksaan di halaman ini merupakan alur kerja praktis. Repository berisi `flutter_test` sebagai dependency pengembangan; cakupan dan hasil pengujian perlu diperiksa pada source/runner masing-masing.
+
+## Perintah pemeriksaan
+
+```bash
+flutter analyze
+flutter test
+```
+
+Jalankan dari root `pdbi_mobile`. Jika perubahan hanya menyentuh dokumentasi Astro, gunakan `npm run build` dari root `pdbi-docs`.
+
+## Skenario manual utama
+
+| Area | Periksa |
+| --- | --- |
+| Startup | Terms/privacy, onboarding, login tersimpan, dan sesi kedaluwarsa. |
+| Auth | Login gagal/berhasil, captcha daftar, dan permintaan lupa kata sandi. |
+| Jelajah | Beranda, peta, daftar terbaru, kata kunci, filter, pagination, dan detail. |
+| Kontribusi | Field tipe entri, validasi, upload media, submit, dan sunting. |
+| CMS | Menu permission, empty/error state, aksi dengan izin, dan pemuatan ulang. |
+| Platform | Ukuran layar, permission camera/library, file viewer, iklan, dan store sandbox. |
+
+```mermaid
+flowchart LR
+  Edit[Perubahan source] --> Analyze[flutter analyze]
+  Analyze --> Tests[flutter test bila sesuai]
+  Tests --> Manual[Skenario manual]
+  Manual --> Review[Review diff dan dokumentasi]
+```
+
+**Sumber:** `pubspec.yaml`, struktur `lib/pages/`, `test/` bila tersedia, serta konfigurasi platform.
+
+<MermaidEnhancer />

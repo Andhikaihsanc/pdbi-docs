@@ -1,0 +1,36 @@
+---
+title: Pengawasan berkas
+description: Menavigasi koleksi, mencari berkas, mengubah detail, mengunduh, dan menghapus berkas.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+CMS berkas memiliki daftar koleksi, navigasi folder, pencarian, detail file, dan aksi pengelolaan. `BerkasNavigationProvider` menjaga riwayat folder agar tombol kembali dapat bergerak ke folder induk sebelum meninggalkan halaman.
+
+<Screenshot src="cms-berkas-mobile.png" alt="Halaman pengawasan berkas" caption="Navigasi berkas menampilkan folder dan file yang tersedia." />
+
+```mermaid
+flowchart TD
+  Menu["pengawasan_berkas_list"] --> Page["PengawasanBerkasPage"]
+  Page --> Collection["fetchKoleksi / navigasi folder"]
+  Collection --> Files["fetchPengawasanBerkas"]
+  Files --> Search["searchBerkas"]
+  Files --> Info["InformasiBerkas"]
+  Info --> Edit["Sunting detail berkas"]
+  Info --> Download["Download berkas"]
+  Info --> Delete["Hapus berkas"]
+```
+
+## Alur file
+
+1. Buka menu **Pengawasan Berkas** dan masuk ke koleksi/folder.
+2. Gunakan pencarian untuk menemukan file atau navigasi breadcrumb/folder.
+3. Buka informasi file untuk membaca metadata dan tindakan.
+4. Sunting detail, download, atau hapus sesuai kebutuhan dan izin.
+
+Service berkas juga mencakup upload file dan pencarian. Response informasi file dipetakan ke `InformasiBerkasModel`; tipe media dikenali sebagai image, audio, video, PDF, atau jenis lain.
+
+**Sumber:** `lib/pages/pengawasan_berkas_page.dart`, `lib/utils/berkas_navigation_provider.dart`, `lib/widgets/informasi_berkas.dart`, `lib/widgets/sunting_berkas.dart`, `lib/widgets/koleksi_bottom_sheet.dart`, `lib/utils/api_service.dart`.
+
+<MermaidEnhancer />

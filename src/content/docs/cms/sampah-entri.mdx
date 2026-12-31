@@ -1,0 +1,32 @@
+---
+title: Sampah entri
+description: Memeriksa entri di sampah dan mengaktifkannya kembali.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+`SampahEntriPage` menampilkan daftar entri sampah dengan pagination dan data permission dari response. Halaman menyediakan pembukaan detail sampah atau aktivasi ulang jika izin terkait tersedia.
+
+<Screenshot src="cms-sampah-entri-mobile.png" alt="Daftar sampah entri CMS" caption="Daftar sampah dan tindakannya bergantung pada role pengguna." />
+
+```mermaid
+flowchart LR
+  Menu["Menu entri_sampah_list"] --> Page["SampahEntriPage"]
+  Page --> API["fetchSampahPengawasanEntry"]
+  API --> Permission["permissions dalam response"]
+  Permission -->|entri_sampah_lihat| Detail["Lihat detail sampah"]
+  Permission -->|entri_sampah_aktif| Restore["Aktifkan kembali"]
+```
+
+## Tindakan
+
+- `entri_sampah_lihat` mengontrol affordance untuk meninjau informasi entri.
+- `entri_sampah_aktif` mengontrol tindakan aktivasi kembali.
+- Kegagalan memuat data mengembalikan daftar ke state kosong/error sesuai UI.
+
+Tindakan destruktif atau perubahan status tetap harus divalidasi backend; keberadaan tombol di UI bukan satu-satunya kontrol akses.
+
+**Sumber:** `lib/pages/sampah_entri_page.dart`, `lib/widgets/sampah_entri_bottom_sheet.dart`, `lib/utils/api_service.dart`.
+
+<MermaidEnhancer />

@@ -1,0 +1,46 @@
+---
+title: Lupa dan perbarui kata sandi
+description: Meminta bantuan kata sandi menggunakan email dan captcha, serta memahami layar perbaruan kata sandi.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Halaman **Lupa Kata Sandi** dibuka dari tautan di layar Masuk. Pengguna memasukkan email dan jawaban captcha; aplikasi meminta captcha beserta token dari API, lalu mengirim permintaan bantuan. UI menampilkan pesan untuk memeriksa email jika server mengembalikan hasil berhasil.
+
+## Alur pemulihan
+
+```mermaid
+sequenceDiagram
+  actor User as Pengguna
+  participant Forgot as ForgotPasswordPage
+  participant API as API publik
+  User->>Forgot: Buka Lupa Kata Sandi
+  Forgot->>API: Ambil captcha/token
+  API-->>Forgot: Gambar captcha dan token
+  User->>Forgot: Isi email dan captcha
+  Forgot->>API: forgotPassword(email, token, jawaban)
+  API-->>Forgot: Status permintaan
+  Forgot-->>User: Dialog hasil dan kembali ke Masuk
+```
+
+## Langkah pengguna
+
+1. Dari halaman **Masuk**, pilih **Lupa Kata Sandi?**.
+2. Isi email akun dan kode yang terlihat pada captcha. Gunakan tombol muat ulang jika captcha sulit dibaca.
+3. Tekan **Kirim** dan tunggu dialog hasil. Jika berhasil, ikuti petunjuk yang dikirim melalui email.
+4. Kembali ke halaman Masuk setelah proses bantuan selesai.
+
+Aplikasi juga memiliki `UpdatePasswordPage` dengan field kata sandi baru dan konfirmasi. Jalur token atau tautan email yang mengantar pengguna ke halaman tersebut ditentukan oleh integrasi backend dan tidak dibentuk pada layar permintaan bantuan ini.
+
+## Data dan komponen
+
+| Elemen | Perilaku |
+| --- | --- |
+| Email | Dipakai sebagai identitas permintaan pemulihan. |
+| Captcha | Gambar dimuat dari API dan dapat diminta ulang. |
+| Token captcha | Dikirim bersama jawaban agar backend mengaitkan jawaban dengan captcha yang benar. |
+| Hasil | Dialog berhasil atau gagal menampilkan pesan server. |
+
+**Sumber:** `lib/pages/public/authPage/forgot_password_page.dart`, `update_password_page.dart`, `lib/utils/api_service_public.dart`, `lib/pages/navigator/manage_navigator.dart`.
+
+<MermaidEnhancer />

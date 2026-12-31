@@ -1,0 +1,54 @@
+---
+title: Arsitektur aplikasi
+description: Hubungan route Flutter, provider, layanan API, model, dan penyimpanan lokal.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+PDBI adalah aplikasi Flutter. UI berada di `pages/` dan `widgets/`, state lintas layar terutama memakai Provider, pemanggilan backend dikelompokkan dalam dua service, dan respons JSON dipetakan ke model Dart.
+
+## Lapisan utama
+
+```mermaid
+flowchart LR
+  User["Pengguna"] --> Routes["MaterialApp dan Navigator"]
+  Routes --> Pages["Pages dan Widgets"]
+  Pages --> Provider["AuthProvider dan SubscriptionProvider"]
+  Pages --> PublicApi["api_service_public.dart"]
+  Pages --> CmsApi["api_service.dart"]
+  Provider --> CmsApi
+  PublicApi --> Http["HTTP dan API backend"]
+  CmsApi --> Http
+  Http --> Models["Model response Dart"]
+  Models --> Pages
+  Provider --> Local["SharedPreferences"]
+  Pages --> Platform["Camera, file, map, media, ads, IAP"]
+```
+
+## Tanggung jawab komponen
+
+| Lapisan | Lokasi | Tanggung jawab |
+| --- | --- | --- |
+| Bootstrap dan route global | `lib/main.dart` | Membaca persetujuan/session, menyiapkan provider, menentukan halaman awal, menginisialisasi plugin native. |
+| Shell tab | `lib/main_bottom_nav_page.dart` | Mengganti tab publik/login, mengelola navigator tab, back button, iklan banner, dan coachmark. |
+| Navigator per area | `lib/pages/navigator/` | Menjaga stack halaman Home, Manage, dan Kelola secara terpisah. |
+| Halaman dan widget | `lib/pages/`, `lib/widgets/` | Membentuk layar, form, tabel/list, bottom sheet, media viewer, dan tindakan pengguna. |
+| State aplikasi | `lib/utils/auth_provider.dart`, `in_app_purchase_helper.dart`, `berkas_navigation_provider.dart` | Session/menu, subscription, dan riwayat folder berkas. |
+| Akses backend | `lib/utils/api_service*.dart` | Membentuk request publik dan request CMS, mengirim header, mem-parsing response. |
+| Data | `lib/models/` | Model untuk entri, pagination, pengguna, laporan, diskusi, berkas, doodle, dan statistik. |
+
+## Batas service
+
+`api_service_public.dart` menangani katalog publik, pencarian, detail entri, autentikasi publik, captcha, welcome text, dan doodle publik. `api_service.dart` menambahkan operasi bertanda tangan untuk CMS, profil, markah, moderasi, berkas, tipe pengguna, serta import/export.
+
+Pola repository terpisah belum digunakan. Sebagian halaman memanggil fungsi service langsung, lalu menyimpan hasil ke state widget atau Provider.
+
+## Navigasi bersarang
+
+`MainBottomNavPage` memakai `IndexedStack` untuk menjaga state tab. Home, Manage, dan Settings memiliki navigator bersarang; akibatnya route anak dapat dibuka tanpa mengganti seluruh shell tab. Rute admin di `SettingsNavigator` memakai nama seperti `/pengawasanEntri` dan `/pengawasanBerkas`.
+
+## Catatan audit implementasi
+
+`AuthProvider.login` saat ini memanggil `debugPrint` untuk `signature` dan `refresh_token`. Nilai session sebaiknya tidak dicetak ke log, termasuk pada build debug yang mungkin dikumpulkan dari perangkat. Dokumentasi ini sengaja tidak menyalin nilai token.
+
+<MermaidEnhancer />

@@ -1,0 +1,35 @@
+---
+title: Jaringan dan request
+description: Pola pembentukan request, konfigurasi host, signature, timeout, dan parsing hasil API.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+UI memanggil fungsi di API service agar pembentukan URL dan header tidak tersebar pada setiap widget. Service publik dipakai untuk akses yang tidak memerlukan sesi; fungsi authenticated memakai signature yang dikelola `AuthProvider`.
+
+```mermaid
+sequenceDiagram
+  participant UI
+  participant Service
+  participant Config as AppConfig
+  participant Backend
+  UI->>Service: Fungsi domain + parameter
+  Service->>Config: Domain, App-Api
+  Service->>Backend: HTTP method/path/header/body
+  Backend-->>Service: Status + response
+  Service-->>UI: Model, Map, atau exception/empty result
+```
+
+## Saat menambah request
+
+- Ikuti API service yang sesuai dan gunakan fungsi helper yang sudah menangani header.
+- Bedakan request publik dari request yang harus membawa `App-Sign`.
+- Bangun query parameter dari nilai yang benar-benar dipilih pengguna.
+- Periksa status code dan bentuk response; parse model pada service/helper yang tepat.
+- Terapkan timeout dan tutup loading state pada jalur sukses maupun gagal.
+
+Kontrak endpoint utama tercantum di [API dan layanan data](/referensi/api-layanan/).
+
+**Sumber:** `lib/utils/api_service.dart`, `lib/utils/api_service_public.dart`, `lib/utils/app_config.dart`.
+
+<MermaidEnhancer />

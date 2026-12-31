@@ -1,0 +1,25 @@
+---
+title: Layout responsif
+description: Helper ukuran, design size, dan wrapper yang digunakan pada layar PDBI.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Bootstrap menggunakan `ScreenUtilInit` dengan design size `390 × 844`. Helper `Resize` menyediakan ukuran lebar, tinggi, font, dan radius; `ResponsiveWrapper` membatasi atau menyesuaikan konten pada layar yang lebih luas.
+
+## Alur layout
+
+```mermaid
+flowchart LR
+  Device[Ukuran layar perangkat] --> ScreenUtil[ScreenUtilInit]
+  ScreenUtil --> Resize[Resize.w/h/sp/r]
+  ScreenUtil --> Wrapper[ResponsiveWrapper]
+  Resize --> Widget[Ukuran kontrol dan teks]
+  Wrapper --> Content[Kolom konten aplikasi]
+```
+
+Saat mengubah UI, periksa layar sempit dan luas, keyboard terbuka, scroll panjang, dan bottom navigation. Gunakan `SingleChildScrollView` atau pola scroll yang sesuai untuk form panjang; pastikan tombol penting tetap dapat dijangkau.
+
+**Sumber:** `lib/main.dart`, `lib/utils/responsive.dart`, `lib/utils/responsive_wrapper.dart`, halaman dan widget aplikasi.
+
+<MermaidEnhancer />

@@ -1,0 +1,37 @@
+---
+title: Doodle web dan mobile
+description: Memahami tab doodle spesifik dan random serta tindakan CMS.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+`PengawasanDoodlePage` menggabungkan empat tampilan: doodle website, doodle website random, doodle mobile, dan doodle mobile random. Masing-masing mengambil data/action label dan menyediakan operasi yang berbeda menurut permission.
+
+<Screenshot src="cms-doodle-mobile.png" alt="Pengelolaan doodle CMS" caption="Empat tab doodle dikelola dari area sistem." />
+
+```mermaid
+flowchart LR
+  Doodle["PengawasanDoodlePage"] --> Web["Website spesifik"]
+  Doodle --> WebRandom["Website random"]
+  Doodle --> Mobile["Mobile spesifik"]
+  Doodle --> MobileRandom["Mobile random"]
+  Web --> CRUD["Tambah, sunting, aktif/nonaktif, hapus"]
+  WebRandom --> CRUD
+  Mobile --> CRUD
+  MobileRandom --> CRUD
+  CRUD --> Action["Label/action dari API"]
+```
+
+## Jenis konten
+
+- **Spesifik** mengelola item doodle per record.
+- **Random** mengelola daftar/urutan random dan status default random pada web/mobile.
+- Tab web dan mobile memakai endpoint terpisah.
+- Label tombol/action dapat dimuat dari API, lalu action dilakukan melalui API action CMS.
+
+Tindakan service mencakup tambah dan sunting item, aktif/nonaktif, hapus, serta pengaturan default random. UI menampilkan suntingan ketika permission `doodle_sunting` mengizinkannya.
+
+**Sumber:** `lib/pages/pengawasan_doodle_page.dart`, `lib/widgets/doodle_website_tab.dart`, `doodle_website_random.dart`, `doodle_mobile_tab.dart`, `doodle_mobile_random_tab.dart`, `lib/utils/api_service.dart`.
+
+<MermaidEnhancer />

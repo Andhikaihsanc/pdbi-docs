@@ -1,0 +1,30 @@
+---
+title: Rilis
+description: Alur perubahan dari source hingga build aplikasi dan dokumentasi.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Rilis PDBI mencakup perubahan aplikasi Flutter dan, bila ada, website dokumentasi Astro. Jalur penandatanganan aplikasi, akun store, dan kredensial deployment dikelola di luar source publik dan tidak dicatat di sini.
+
+```mermaid
+flowchart LR
+  Source[Source dan konfigurasi] --> Review[Review perubahan]
+  Review --> Check[Analisis dan pemeriksaan]
+  Check --> Build[Build target]
+  Build --> Artifact[Artifact untuk distribusi]
+  Source --> Docs[Build dokumentasi Astro]
+  Docs --> Static[dist/]
+```
+
+## Tahapan
+
+1. Perbarui versi dan konfigurasi yang memang berubah.
+2. Periksa API domain, permission platform, dan dependency.
+3. Jalankan analisis serta skenario pemeriksaan yang relevan.
+4. Build target Android/iOS dan dokumentasi sesuai panduan.
+5. Distribusikan melalui proses store/hosting yang disetujui pemilik project.
+
+Untuk rinciannya, buka [Alur rilis aplikasi](./alur-aplikasi/), [Platform dan build](/referensi/platform-build/), dan [Mulai cepat](/mulai/quick-start/).
+
+<MermaidEnhancer />

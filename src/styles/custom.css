@@ -1,0 +1,36 @@
+:root {
+  --sl-color-accent-low: #dff2e9;
+  --sl-color-accent: #328268;
+  --sl-color-accent-high: #174d3b;
+  --sl-color-text-accent: #28785f;
+  --sl-color-bg: #fbfcfa;
+  --sl-color-bg-nav: #f4f8f5;
+  --sl-color-bg-sidebar: #f5f8f5;
+  --sl-color-hairline: #e2eae4;
+  --sl-content-width: 50rem;
+  --sl-sidebar-width: 18rem;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #173a2d;
+  --sl-color-accent: #67b496;
+  --sl-color-accent-high: #c3ecd9;
+  --sl-color-text-accent: #94d2b5;
+  --sl-color-bg: #101a15;
+  --sl-color-bg-nav: #17231c;
+  --sl-color-bg-sidebar: #142019;
+  --sl-color-hairline: #26372d;
+}
+
+.site-title { font-weight: 700; letter-spacing: -0.025em; }
+.site-title img { height: 2rem; }
+.hero { border-radius: 1.25rem; }
+.sl-markdown-content .pdbi-card-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0; }
+.sl-markdown-content .pdbi-card { display:block;padding:1.15rem;border:1px solid var(--sl-color-hairline);border-radius:.8rem;background:var(--sl-color-bg-nav);text-decoration:none;transition:transform .16s ease,border-color .16s ease; }
+.sl-markdown-content .pdbi-card:hover { transform:translateY(-2px);border-color:var(--sl-color-accent); }
+.sl-markdown-content .pdbi-card strong { display:block;color:var(--sl-color-white);font-size:1rem;margin-bottom:.3rem; }
+.sl-markdown-content .pdbi-card span { display:block;color:var(--sl-color-gray-3);font-size:.83rem;line-height:1.6; }
+.sl-markdown-content .mermaid { display:flex;align-items:center;justify-content:center;width:100%;min-height:0;overflow-x:auto;margin:1.15rem 0;padding:1rem;border:1px solid var(--sl-color-hairline);border-radius:.85rem;background:var(--sl-color-bg-nav); }
+.sl-markdown-content .mermaid svg { display:block;flex:0 0 auto;width:auto;min-width:0;max-width:100%;max-height:72vh;height:auto;margin-inline:auto; }
+.sl-markdown-content .mermaid-enhancer { display:none; }
+@media(max-width: 600px){.sl-markdown-content .pdbi-card-grid{grid-template-columns:1fr}}

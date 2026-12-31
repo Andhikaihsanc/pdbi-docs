@@ -1,0 +1,60 @@
+---
+title: API dan layanan data
+description: Batas layanan API publik dan authenticated/CMS beserta endpoint utama.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Request dibentuk di `lib/utils/api_service_public.dart` dan `lib/utils/api_service.dart`. Keduanya menggunakan `API_DOMAIN` dan header `App-Api`; operasi authenticated menambahkan `App-Sign` dengan signature session.
+
+## API publik
+
+| Area | Path utama |
+| --- | --- |
+| Peta | `GET /warna-provinsi`, `GET /province`, `GET /element` |
+| Entri | `GET /entri-terbaru`, `GET /search`, `GET /entri-fitur`, `GET /entry/{id}` |
+| Autentikasi | `POST /user/get-captcha`, `POST /user/daftar`, `POST /user/login`, `POST /bantuan` |
+| Doodle/welcome | `GET /doodle`, `GET /bahasa-hi` |
+
+Query list dapat memuat keyword, pagination, provinsi, elemen budaya, dan flag jenis media. `SearchPage` menggunakan parameter `q`, `id_provinsi`, `id_element`, `has_image`, `has_audio`, `has_video`, `has_pdf`, `page`, dan `per_page`.
+
+## API akun dan CMS
+
+| Area | Path/fungsi yang digunakan |
+| --- | --- |
+| Menu | `GET /menu` → `fetchMenu` |
+| Dashboard | `GET /cms/dashboard`, `fetchDashboard` |
+| Tipe dan form entri | `/cms/entry/type`, `/cms/entry/type/{type}/fields` |
+| Entri | `/cms/entry/...` untuk create/update, pengawasan, lihat, statistik, status, sampah, laporan, import/export |
+| Markah | `/markah` untuk daftar, tambah, hapus |
+| Profil | `/cms/akun/...` untuk profil, data umum, password, field, avatar, hapus akun |
+| Pengguna | `/cms/pengguna/...` untuk daftar, tipe, role, password, dan tambah pengguna |
+| Berkas | `/cms/berkas/...` untuk upload, list, detail, cari, download, edit, hapus |
+| Diskusi | `/cms/entry/diskusi/...` untuk daftar, tambah, hapus |
+| Doodle | `/cms/doodle-web/...`, `/cms/doodle-mobile/...` untuk data dan tindakan |
+| Role dan permission | `/cms/tipe-pengguna/...` |
+
+## Alur request
+
+```mermaid
+sequenceDiagram
+  participant Page as Halaman/widget
+  participant Service as ApiService
+  participant Config as AppConfig
+  participant Server as API PDBI
+  Page->>Service: Panggil fungsi dengan payload/query
+  Service->>Config: Baca domain dan App-Api
+  Service->>Server: Request + Signature bila authenticated
+  Server-->>Service: JSON, file, atau status
+  Service-->>Page: Model atau Map hasil parsing
+```
+
+`api_service.dart` berisi juga beberapa helper yang menyebut operasi profil publik atau data umum; pembagian file tidak selalu menjadi batas domain yang sepenuhnya terpisah.
+
+## Error dan keamanan
+
+Service memiliki pola error yang tidak sepenuhnya seragam: sebagian melempar exception, sebagian mengembalikan list kosong atau object `error`. UI perlu membedakan empty state dari gagal muat bila respons memungkinkan. Jangan mencetak header, signature, password, atau token ke log.
+
+**Sumber:** `lib/utils/api_service.dart`, `lib/utils/api_service_public.dart`, `lib/utils/app_config.dart`, model dalam `lib/models/`.
+
+<MermaidEnhancer />

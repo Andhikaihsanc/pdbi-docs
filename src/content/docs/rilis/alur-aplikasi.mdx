@@ -1,0 +1,27 @@
+---
+title: Alur rilis aplikasi
+description: Checklist perubahan konfigurasi, pemeriksaan, build Android/iOS, dan artifact dokumentasi.
+---
+
+Sebelum membuat build, pastikan commit yang diuji memuat perubahan source dan konfigurasi platform yang diperlukan. Build release perlu memakai domain API dan signing yang benar untuk environment sasaran.
+
+## Checklist build aplikasi
+
+- Pastikan versi `version` pada `pubspec.yaml` sesuai rilis.
+- Verifikasi `API_DOMAIN` dan endpoint pada environment target.
+- Periksa permission camera/library serta metadata store pada Android/iOS.
+- Jalankan `flutter pub get`, `flutter analyze`, dan pengujian yang sesuai.
+- Buat artifact sesuai target:
+
+```bash
+flutter build appbundle --release --dart-define=API_DOMAIN=https://host-api-yang-digunakan
+flutter build ipa --release --dart-define=API_DOMAIN=https://host-api-yang-digunakan
+```
+
+Nilai domain contoh harus diganti. Signing key dan rahasia distribusi tidak boleh dimasukkan ke command yang dicatat bersama source.
+
+## Dokumentasi
+
+Dari root `pdbi-docs`, jalankan `npm run build`. Output statis dibuat ke `dist/`; deployment ke hosting dilakukan melalui konfigurasi hosting project.
+
+**Sumber:** `pubspec.yaml`, `lib/utils/app_config.dart`, `android/`, `ios/`, `pdbi-docs/package.json`.

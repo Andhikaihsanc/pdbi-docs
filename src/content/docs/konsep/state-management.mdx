@@ -1,0 +1,32 @@
+---
+title: Manajemen state
+description: Provider aplikasi, state layar, tab navigation, dan data sesi lokal.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+PDBI memakai `provider` untuk state yang dibutuhkan lintas halaman. Banyak form dan page juga menyimpan state lokal di `StatefulWidget`; tidak semua nilai UI dipindahkan ke provider.
+
+| State holder | Tanggung jawab |
+| --- | --- |
+| `AuthProvider` | Login/daftar/logout, signature/expiry, index tab, query pencarian, menu CMS. |
+| `SubscriptionProvider` | Status premium, masa berlaku, product plan, sinkronisasi status store. |
+| `BerkasNavigationProvider` | Riwayat folder aktif dalam navigasi berkas CMS. |
+| `StatefulWidget` | Controller field, filter sementara, loading dan hasil halaman lokal. |
+| `SharedPreferences` | Menyimpan flag persetujuan/onboarding, sesi, coachmark, dan status premium tertentu. |
+
+```mermaid
+flowchart TD
+  Main[main.dart] --> Multi[MultiProvider]
+  Multi --> Auth[AuthProvider]
+  Multi --> Subscription[SubscriptionProvider]
+  Multi --> Shell[MainBottomNavPage]
+  Shell --> Page[Page state lokal]
+  Auth --> Preferences[(SharedPreferences)]
+```
+
+Penyimpanan lokal memudahkan pemulihan state, tetapi bukan sumber validasi permission server. Saat logout, `AuthProvider` menghapus signature dan expiry dari preferensi.
+
+**Sumber:** `lib/main.dart`, `lib/utils/auth_provider.dart`, `lib/utils/in_app_purchase_helper.dart`, `lib/utils/berkas_navigation_provider.dart`.
+
+<MermaidEnhancer />

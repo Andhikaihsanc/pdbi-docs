@@ -1,0 +1,37 @@
+---
+title: Entri terbaru dan pilihan
+description: Menelusuri daftar entri terbaru dan membuka daftar lengkap dengan pagination.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Beranda menampilkan ringkasan **Entri Terbaru** dan **Entri Terpilih**. Pilihan **Lihat Semua** pada bagian terbaru membuka daftar yang dapat berpindah halaman. Kartu memuat ringkasan sebelum pengguna membuka detail.
+
+<Screenshot src="beranda-mobile.png" alt="Kartu entri terbaru dan entri terpilih pada beranda" caption="Carousel beranda merangkum entri terbaru dan entri pilihan." />
+
+## Alur daftar
+
+```mermaid
+flowchart TD
+  Home[HomePage] --> Latest[fetchLatestEntries]
+  Home --> Selected[fetchSelectedEntries]
+  Latest --> Cards[Kartu entri terbaru]
+  Selected --> Featured[Kartu entri pilihan]
+  Cards --> All[Daftar berpaginasi]
+  All --> Page[fetchLatestEntriesPaged]
+  Page --> Detail[fetchEntryById]
+  Featured --> Detail
+```
+
+## Membuka daftar penuh
+
+Daftar penuh memakai halaman `ListEntryPage`. Pengguna dapat berpindah halaman melalui kontrol pagination; halaman meminta kumpulan data berikutnya dan memperbarui daftar. Ketuk kartu untuk mengambil detail berdasarkan ID entri lalu membuka halaman detail.
+
+## Membaca kartu
+
+Kartu dapat menampilkan gambar, kategori, judul, cuplikan deskripsi, dan nama kontributor. Konten berbeda menurut data yang tersedia. Konten pilihan memakai request tersendiri dari daftar terbaru, sehingga urutan dan jumlahnya dapat berbeda.
+
+**Sumber:** `lib/pages/public/home_page.dart`, `lib/pages/public/list_entry_page.dart`, `lib/utils/api_service_public.dart`, `lib/models/card_model.dart`.
+
+<MermaidEnhancer />

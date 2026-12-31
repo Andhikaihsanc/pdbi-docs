@@ -1,0 +1,33 @@
+---
+title: Layanan perangkat dan monetisasi
+description: Peta integrasi peta, responsive UI, iklan, pembelian premium, dan dialog pembaruan aplikasi.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Startup menyiapkan beberapa integrasi platform setelah widget pertama tampil. Aplikasi menginisialisasi Mobile Ads dan In-App Purchase secara terpisah agar kegagalan salah satunya tidak menghalangi seluruh UI.
+
+```mermaid
+flowchart TD
+  Main[main.dart dan MyApp] --> Responsive[ScreenUtilInit dan ResponsiveWrapper]
+  Main --> Ads[MobileAds.initialize]
+  Ads --> AdHelper[Banner/interstitial]
+  Main --> Purchase[InAppPurchaseHelper]
+  Purchase --> Subscription[SubscriptionProvider]
+  Main --> Upgrade[Upgrader dan dialog pembaruan]
+  Home[HomePage] --> Map[flutter_map + GeoJSON lokal]
+```
+
+## Platform yang dipakai
+
+- **Responsive layout:** design size utama `390 × 844` dan helper `Resize`/`ResponsiveWrapper`.
+- **Peta:** poligon lokal dan peta berwarna untuk visualisasi provinsi; bukan layanan lokasi GPS.
+- **Iklan:** `AdHelper` mengelola adaptive banner dan interstitial; jalur tampilan mempertimbangkan status premium.
+- **Premium:** `InAppPurchaseHelper` dan `SubscriptionProvider` menyinkronkan status pembelian dengan store dan penyimpanan lokal.
+- **Pembaruan aplikasi:** `Upgrader` menampilkan dialog yang disesuaikan melalui `_CustomUpgradeAlert`.
+
+Ketersediaan pembelian, iklan, dan dialog update bergantung pada konfigurasi platform/store. Detail permission ada di [Platform dan build](/referensi/platform-build/).
+
+**Sumber:** `lib/main.dart`, `lib/utils/ad_helper.dart`, `lib/utils/in_app_purchase_helper.dart`, `lib/utils/responsive.dart`, `lib/utils/responsive_wrapper.dart`, `lib/pages/public/home_page.dart`.
+
+<MermaidEnhancer />

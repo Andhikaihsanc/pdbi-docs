@@ -1,0 +1,27 @@
+---
+title: Kontribusi
+description: Cara menyiapkan perubahan PDBI yang mudah ditinjau dan selaras dengan struktur aplikasi.
+---
+
+Kontribusi untuk PDBI sebaiknya menyertakan perubahan yang terfokus, informasi konteks, dan langkah pemeriksaan yang sudah dijalankan. Halaman ini menjelaskan praktik yang sesuai dengan struktur repository; aturan review formal tetap mengikuti maintainers.
+
+## Sebelum mengubah source
+
+- Periksa halaman/provider/service yang sudah menangani alur serupa.
+- Pastikan perubahan API memakai konfigurasi dan helper yang tersedia.
+- Hindari menyimpan kredensial, token, signature, atau data pengguna di source dan screenshot.
+- Gunakan nama file serta route yang mengikuti pola folder `pages`, `widgets`, `utils`, dan `models`.
+
+## Isi deskripsi perubahan
+
+Jelaskan tujuan, alur yang berubah, halaman/route terdampak, risiko migrasi atau konfigurasi, dan cara memverifikasi. Sertakan screenshot jika perubahan UI penting dan data pada screenshot aman untuk dibagikan.
+
+```mermaid
+flowchart LR
+  Context[Pahami alur] --> Change[Perubahan terfokus]
+  Change --> Check[Analisis dan pemeriksaan]
+  Check --> Docs[Perbarui dokumentasi]
+  Docs --> Review[Siapkan diff untuk review]
+```
+
+Lihat [Menambah fitur](/panduan/menambah-fitur/) untuk pola source dan [Pemeriksaan perubahan](/panduan/pemeriksaan/) untuk daftar pengecekan.

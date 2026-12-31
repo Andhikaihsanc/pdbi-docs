@@ -1,0 +1,47 @@
+---
+title: Dasbor
+description: Struktur data dan tindakan yang tersedia pada dashboard admin.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+`DasborPage` memuat dashboard dan aktivitas sistem secara paralel setelah halaman dibuka. Kedua request memakai signature aktif. Jika tidak ada signature, halaman berhenti pada state tanpa data.
+
+<Screenshot src="cms-dasbor-mobile.png" alt="Dashboard CMS Budaya Indonesia" caption="Dashboard memuat ringkasan situs, statistik entri, ranking, dan aktivitas." />
+
+```mermaid
+flowchart LR
+  DasborPage["DasborPage.initState"] --> DashboardAPI["fetchDashboard(signature)"]
+  DasborPage --> ActivityAPI["fetchSistemAktivitas(signature)"]
+  DashboardAPI --> Stats["stats dan stats_entry"]
+  DashboardAPI --> User["akunku dan users_rank"]
+  DashboardAPI --> Roles["users_role"]
+  DashboardAPI --> Permissions["permissions"]
+  ActivityAPI --> Log["items aktivitas"]
+  Stats --> UI["Kartu dan grafik statistik"]
+  User --> UI
+  Roles --> UI
+  Log --> UI
+  Permissions --> UI
+```
+
+## Data dashboard
+
+Response dashboard dipetakan ke:
+
+- `stats` untuk ringkasan statistik situs.
+- `stats_entry` untuk statistik entri dan grafik.
+- `akunku` untuk gelar, keping, jumlah tambah data, dan jumlah sunting data.
+- `users_rank` dan `users_role` untuk ranking pengguna serta distribusi role.
+- `permisssions` (ejaan key response di kode) untuk kontrol edit info admin dan akses shortcut laporan.
+
+Aktivitas terpisah dimuat oleh `fetchSistemAktivitas`; daftar `items` ditampilkan pada dashboard. Kegagalan salah satu request tidak otomatis meniadakan hasil request lainnya.
+
+## Interaksi admin
+
+Info panel dapat dibuka melalui bottom sheet edit jika `info_admin_panel_edit` bernilai true. Tindakan laporan hanya disediakan bila permission `laporan_entri_list` aktif.
+
+**Sumber:** `lib/pages/dasbor_page.dart`, `lib/utils/api_service.dart`, `lib/models/card_aktivitas_model.dart`, `lib/widgets/stat_entri_chart.dart`, `lib/widgets/stat_situs_chart.dart`.
+
+<MermaidEnhancer />

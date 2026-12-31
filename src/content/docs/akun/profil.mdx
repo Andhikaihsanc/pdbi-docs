@@ -1,0 +1,41 @@
+---
+title: Profil dan pengaturan
+description: Memahami halaman akun, informasi profil, kata sandi, aktivitas, entri, dan statistik.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Halaman **Akun** di CMS menampilkan beberapa tab terkait akun yang sedang digunakan: profil, aktivitas akun, entri, dan statistik. Tab yang dapat dibuka dan tombol yang tersedia bergantung pada data akun serta permission dari server.
+
+```mermaid
+flowchart TD
+  Menu[Menu Kelola] --> Account[AkunPage]
+  Account --> Profile[Profil akun]
+  Account --> Activity[Aktivitas akun]
+  Account --> Entries[Entri akun]
+  Account --> Stats[Statistik akun]
+  Profile --> Info[Informasi umum dan avatar]
+  Profile --> Password[Pengaturan kata sandi]
+  Profile --> Permission[Permission tindakan admin]
+```
+
+## Tab Akun
+
+| Tab | Isi |
+| --- | --- |
+| **Profil** | Informasi umum, avatar, dan tindakan pengelolaan akun yang diizinkan. |
+| **Aktivitas** | Riwayat aktivitas pengguna akun. |
+| **Entri** | Entri yang terkait dengan akun tersebut. |
+| **Statistik** | Ringkasan kontribusi dan statistik akun. |
+
+## Mengubah informasi
+
+Buka tab **Profil**, lalu gunakan kontrol yang tersedia untuk mengubah informasi umum atau avatar. Pengaturan kata sandi memakai alur ubah kata sandi. Perubahan role, penghapusan akun, dan tindakan administratif lain hanya muncul bila permission terkait mengizinkan.
+
+## Aktivitas, entri, dan statistik
+
+Setiap tab memuat data dari operasi API terpisah. Jika satu daftar belum tampil, periksa tab yang dipilih, koneksi, lalu muat ulang. Aktivitas akun ini berbeda dari menu **Aktivitas** CMS yang menampilkan log sistem. Untuk peran dan hak akses, lihat [Pengguna dan tipe pengguna](/cms/pengguna-peran/).
+
+**Sumber implementasi:** `lib/pages/akun_page.dart`, `lib/widgets/akun_profil_tab.dart`, `lib/widgets/akun_aktivitas_tab.dart`, `lib/widgets/akun_entri_tab.dart`, `lib/widgets/akun_stat_tab.dart`, `lib/utils/api_service.dart`.
+
+<MermaidEnhancer />

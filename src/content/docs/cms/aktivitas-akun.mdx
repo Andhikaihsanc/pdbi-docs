@@ -1,0 +1,39 @@
+---
+title: Aktivitas dan akun admin
+description: Log aktivitas sistem dan area profil/operasi akun CMS.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import ScreenshotGallery from '../../../components/ScreenshotGallery.astro';
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Menu **Aktivitas** membuka `AktivitasPage` untuk log sistem. Menu **Akun** membuka halaman akun dengan tab profil, aktivitas, entri, dan statistik. Kedua area memiliki tujuan berbeda meski sama-sama memperlihatkan riwayat.
+
+<ScreenshotGallery>
+  <Screenshot src="cms-aktivitas-mobile.png" alt="Log aktivitas sistem CMS" caption="Aktivitas sistem." />
+  <Screenshot src="cms-akun-mobile.png" alt="Halaman akun admin CMS" caption="Profil dan ringkasan aktivitas akun." />
+</ScreenshotGallery>
+
+```mermaid
+flowchart LR
+  SystemMenu["permission aktivitas"] --> SystemLog["AktivitasPage"]
+  SystemLog --> FetchSystem["fetchSistemAktivitas"]
+  AccountMenu["permission akun"] --> Account["AkunPage"]
+  Account --> Profile["AkunProfilTab"]
+  Account --> UserActivity["AkunAktivitasTab"]
+  Account --> UserEntries["AkunEntriTab"]
+  Account --> Stats["AkunStatTab"]
+  Profile --> EditProfile["Data umum, avatar, password"]
+```
+
+## Pengelolaan profil
+
+Profil akun dapat memuat data umum, avatar, informasi akun, dan kata sandi. `AkunProfilTab` memeriksa permission untuk tindakan pengubahan role. Statistik akun menggunakan data statistik dan unsur budaya. Daftar entri dan aktivitas akun dimuat melalui fungsi API khusus.
+
+## Hapus akun
+
+Route CMS juga memiliki alur tambah dan hapus akun serta penghapusan akun melalui service. Halaman konfirmasi berada di `DeleteAkunPage`; pastikan data target dan konsekuensi ditinjau sebelum operasi dijalankan.
+
+**Sumber:** `lib/pages/aktivitas_page.dart`, `lib/pages/akun_page.dart`, `lib/widgets/akun_profil_tab.dart`, `akun_aktivitas_tab.dart`, `akun_entri_tab.dart`, `akun_stat_tab.dart`, `lib/utils/api_service.dart`.
+
+<MermaidEnhancer />

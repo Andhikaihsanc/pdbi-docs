@@ -1,0 +1,37 @@
+---
+title: Media dan berkas
+description: Integrasi pemilih media, kamera, player, PDF, dan file hasil unduhan.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+PDBI menggunakan plugin berbeda untuk memilih, merekam, memutar, dan membuka file. `CreateEntryPage` memakai picker atau halaman kamera untuk menambahkan lampiran; `DetailEntriPage` memilih viewer berdasarkan jenis media.
+
+```mermaid
+flowchart LR
+  Create[Form entri] --> Picker[ImagePicker / FilePicker]
+  Create --> Camera[CameraMediaCapturePage]
+  Picker --> Upload[API upload/entri]
+  Camera --> Upload
+  Upload --> Detail[DetailEntriModel]
+  Detail --> Audio[audioplayers]
+  Detail --> Video[video_player / YouTube]
+  Detail --> PDF[PDF viewer]
+  Detail --> File[File open/download]
+```
+
+| Kebutuhan | Paket/komponen | Catatan |
+| --- | --- | --- |
+| Memilih gambar/video | `image_picker` | Meminta akses library/camera sesuai platform. |
+| Memilih dokumen | `file_picker` | Memilih berkas yang didukung form. |
+| Capture foto/video | `camera`, `CameraMediaCapturePage` | Menyediakan preview rekaman sebelum diteruskan. |
+| Audio | `audioplayers` | Kontrol playback dan posisi audio berada di detail. |
+| Video/YouTube | `video_player`, `youtube_player_flutter` | Player diinisialisasi sesuai URL/media. |
+| PDF | `flutter_pdfview`, `syncfusion_flutter_pdfviewer` | Viewer dipilih sesuai jalur pemakaian. |
+| File unduhan | `path_provider`, `open_file` | Digunakan pada operasi file yang tersedia. |
+
+Kegagalan membaca file dapat berasal dari URL, permission perangkat, atau format. Periksa error pada komponen terkait sebelum mencoba ulang upload.
+
+**Sumber:** `lib/widgets/camera_media_capture_page.dart`, `lib/widgets/detail_entri_page.dart`, `lib/pages/private/create_entry_page.dart`, `lib/utils/api_service.dart`, `pubspec.yaml`.
+
+<MermaidEnhancer />

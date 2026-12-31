@@ -1,0 +1,41 @@
+---
+title: Dokumentasi Budaya Indonesia
+description: Peta lengkap aplikasi, arsitektur, fitur pengguna, dan CMS Budaya Indonesia.
+template: splash
+hero:
+  tagline: Pahami alur aplikasi, fitur pengguna, CMS, dan struktur teknis PDBI.
+  actions:
+    - text: Buka gambaran proyek
+      link: /mulai/
+      icon: right-arrow
+      variant: primary
+    - text: Buka peta CMS
+      link: /cms/
+      variant: secondary
+---
+
+import Screenshot from '../../components/Screenshot.astro';
+
+## Selamat datang
+
+Dokumentasi ini mencakup penggunaan aplikasi dan gambaran teknis yang ditelusuri dari source Flutter. Pengunjung dapat menjelajahi koleksi tanpa masuk; pengguna login mendapat form entri, markah, dan menu Kelola sesuai permission.
+
+<Screenshot src="beranda-mobile.png" alt="Beranda aplikasi Budaya Indonesia" caption="Beranda menampilkan peta, entri terbaru, dan pilihan budaya." />
+
+## Pilih panduan
+
+<div class="pdbi-card-grid">
+  <a class="pdbi-card" href="/mulai/"><strong>Gambaran proyek</strong><span>Mulai dari peta aplikasi, arsitektur, dan dokumentasi teknis.</span></a>
+  <a class="pdbi-card" href="/jelajahi/beranda/"><strong>Jelajahi beranda</strong><span>Lihat peta, entri terbaru, dan konten pilihan.</span></a>
+  <a class="pdbi-card" href="/jelajahi/cari-entri/"><strong>Cari entri budaya</strong><span>Temukan entri dengan kata kunci dan filter.</span></a>
+  <a class="pdbi-card" href="/akun/membuat-entri/"><strong>Buat entri</strong><span>Bagikan informasi budaya melalui formulir entri.</span></a>
+  <a class="pdbi-card" href="/akun/markah/"><strong>Simpan markah</strong><span>Simpan entri agar mudah dibuka kembali.</span></a>
+  <a class="pdbi-card" href="/akun/masuk-daftar/"><strong>Masuk dan daftar</strong><span>Pelajari captcha, sesi, serta alur akun.</span></a>
+  <a class="pdbi-card" href="/cms/"><strong>Pelajari CMS</strong><span>Lihat permission, alur, dan modul CMS satu per satu.</span></a>
+  <a class="pdbi-card" href="/integrasi/"><strong>Integrasi teknis</strong><span>Telusuri API, media, file, dan layanan perangkat.</span></a>
+  <a class="pdbi-card" href="/panduan/"><strong>Panduan pengembangan</strong><span>Jalankan dan periksa perubahan aplikasi.</span></a>
+</div>
+
+## Tentang dokumentasi
+
+Dokumentasi mengikuti implementasi saat ini dan mencakup 59 halaman pada sepuluh kelompok sidebar: Mulai, Fitur, CMS, Integrasi, Panduan, Kontribusi, Referensi, Konsep, Pemecahan masalah, dan Rilis. Menu CMS berubah sesuai permission yang diberikan server. Screenshot yang tersedia berada di folder `public/screenshots/`; halaman yang belum memiliki capture menampilkan placeholder.

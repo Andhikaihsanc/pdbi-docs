@@ -1,0 +1,41 @@
+---
+title: Alur startup
+description: Urutan pemeriksaan terms, onboarding, session, dan inisialisasi plugin.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Saat bootstrap, aplikasi membaca beberapa nilai lokal sebelum membangun `MaterialApp`. Arah awal dipilih dari persetujuan, onboarding, dan validitas waktu session.
+
+```mermaid
+flowchart TD
+  A[Mulai aplikasi] --> B[Baca preferensi lokal]
+  B --> C{Terms dan privacy disetujui?}
+  C -- Belum --> D[/terms]
+  C -- Ya --> E{Onboarding selesai?}
+  E -- Belum --> F[/onboarding]
+  E -- Ya --> G{Session masih berlaku?}
+  G -- Ya --> H[/main]
+  G -- Tidak --> I[/splash]
+  H --> J[Inisialisasi Ads dan IAP]
+  I --> J
+```
+
+## Route awal
+
+1. `termsAccepted` atau `privacyAccepted` bernilai false: buka `/terms`.
+2. Persetujuan selesai tetapi `onboardingSeen` false: buka `/onboarding`.
+3. Onboarding selesai dan session masih berlaku: buka `/main`.
+4. Selain itu: buka `/splash` sebagai akses publik.
+
+`signature` dan `expired` dibaca dari `SharedPreferences`. Timestamp expiry yang sudah lewat membuat session dianggap tidak berlaku. Provider subscription juga memuat statusnya sebelum `runApp`.
+
+## Setelah frame pertama
+
+`MyApp` menjalankan inisialisasi Mobile Ads dan in-app purchase. Interstitial dimuat setelah Mobile Ads berhasil. Aplikasi menghapus native splash setelah tampilan Flutter aktif.
+
+## Perubahan login
+
+Login berhasil menyimpan `signature` dan `expired`, memuat daftar menu CMS, lalu mengubah tab yang tersedia. Logout membersihkan session dan kembali ke mode publik.
+
+<MermaidEnhancer />

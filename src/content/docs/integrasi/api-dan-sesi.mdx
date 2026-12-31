@@ -1,0 +1,39 @@
+---
+title: API dan sesi
+description: Memahami pemisahan API publik dan terautentikasi, header request, signature, dan parsing response.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+`api_service_public.dart` menangani data yang dapat dibuka tanpa login, sedangkan `api_service.dart` menyediakan operasi akun, markah, kontribusi, dan CMS. `AppConfig` memasok domain API dan nilai `App-Api`; operasi yang memerlukan akun mengirim `App-Sign` dari signature sesi.
+
+```mermaid
+sequenceDiagram
+  participant Page as Page/widget
+  participant Service as API service
+  participant Config as AppConfig
+  participant Auth as AuthProvider
+  participant Server as Backend
+  Page->>Service: Fungsi dengan query/payload
+  Service->>Config: Ambil domain dan App-Api
+  Service->>Auth: Signature untuk operasi private
+  Service->>Server: HTTP request
+  Server-->>Service: JSON/status/file
+  Service-->>Page: Model atau Map hasil parse
+```
+
+## Batas service
+
+| Service | Contoh pekerjaan |
+| --- | --- |
+| `api_service_public.dart` | Province colors, captcha, entri terbaru, pencarian publik, detail entri, data provinsi/elemen, welcome/doodle. |
+| `api_service.dart` | Entri login, markah, profil, dashboard, pengawasan, laporan, diskusi, pengguna, berkas, doodle CMS, import/export. |
+| `AuthProvider` | Mengatur signature dan waktu kedaluwarsa, memuat menu, mengubah state login/logout. |
+
+## Request dan hasil
+
+Service mengubah JSON menjadi model Dart pada area yang memiliki model, misalnya `CardModel`, `DetailEntriModel`, dan model paginasi. Beberapa fungsi lain mengembalikan `Map` atau daftar langsung. Penanganan kegagalan belum seragam di semua fungsi; baca kontrak fungsi yang dipanggil sebelum menafsirkan nilai kosong sebagai data kosong.
+
+**Sumber:** `lib/utils/api_service_public.dart`, `lib/utils/api_service.dart`, `lib/utils/app_config.dart`, `lib/utils/auth_provider.dart`.
+
+<MermaidEnhancer />

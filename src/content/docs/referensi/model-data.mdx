@@ -1,0 +1,28 @@
+---
+title: Model data
+description: Peta model Dart yang memetakan data entri, akun, laporan, berkas, dan CMS.
+---
+
+Response JSON yang perlu dipakai lintas widget umumnya dipetakan ke kelas di `lib/models/`. Model dibuat manual; konfigurasi project tidak menggunakan generator model `build_runner`.
+
+| Domain | Model |
+| --- | --- |
+| Entri dan hasil cari | `CardModel`, `LihatEntriModel`, `DetailEntriModel`, `PagedEntries` |
+| Pengawasan dan sampah | `EntriPengawasanModel`, `SampahEntriModel`, `PaginateModel` |
+| Laporan dan diskusi | `LaporanEntriModel`, `DetailLaporanModel`, `PengawasanDiskusiModel` |
+| Berkas dan koleksi | `InformasiBerkasModel`, `KoleksiModel` |
+| Pengguna/akun | `PengawasanPenggunaModel`, `PengawasanTipePenggunaModel`, `AkunEntriModel` |
+| Statistik dan aktivitas | `StatEntriModel`, `CardAktivitasModel` |
+| Doodle | `DoodleModel` |
+
+```mermaid
+flowchart LR
+  JSON[Response JSON] --> Service[API service]
+  Service --> Factory[factory fromJson]
+  Factory --> Model[Model Dart]
+  Model --> Page[Page dan widget]
+```
+
+Saat menambah field, periksa nullability dan variasi response server. Hindari asumsi bahwa field opsional selalu ada pada semua item atau role.
+
+**Sumber:** `lib/models/`, `lib/utils/api_service.dart`, `lib/utils/api_service_public.dart`.

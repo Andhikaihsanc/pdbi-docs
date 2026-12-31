@@ -1,0 +1,30 @@
+---
+title: Referensi teknis
+description: Indeks kontrak, konfigurasi, model, permission, dan teknologi PDBI.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Referensi mencatat nama dan batas teknis yang dipakai source. Untuk hubungan antarkomponen, mulai dari [Arsitektur aplikasi](/mulai/arsitektur-teknis/).
+
+```mermaid
+flowchart TD
+  Config[Environment dan config] --> Runtime[Runtime aplikasi]
+  Runtime --> Stack[Package dan platform]
+  Runtime --> Models[Model data]
+  Runtime --> Permission[Permission CMS]
+  Runtime --> API[API dan state]
+```
+
+| Halaman | Topik |
+| --- | --- |
+| [API dan layanan data](../referensi/api-layanan/) | Operasi publik, akun, dan CMS. |
+| [State dan penyimpanan](../referensi/state-penyimpanan/) | Provider, sesi, dan preferensi lokal. |
+| [Media, iklan, dan premium](../referensi/media-premium/) | Player, upload, ads, dan langganan. |
+| [Platform dan build](../referensi/platform-build/) | Target, identitas, permission, dan build. |
+| [Environment](./environment/) | `API_DOMAIN` dan konfigurasi runtime. |
+| [Tumpukan teknologi](./tech-stack/) | Paket inti dari `pubspec.yaml`. |
+| [Model data](./model-data/) | Model response yang digunakan aplikasi. |
+| [Permission](./permission/) | Menu dan aksi CMS berdasarkan izin. |
+
+<MermaidEnhancer />

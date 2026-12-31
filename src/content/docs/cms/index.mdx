@@ -1,0 +1,80 @@
+---
+title: CMS dan Kelola
+description: Peta modul admin, alur permission, dan hubungan route CMS PDBI.
+---
+
+import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
+
+Area **Kelola** tidak menampilkan daftar menu statis. Setelah login, `AuthProvider` mengambil `/menu`, mempertahankan item dengan `has_permission == true`, dan `SettingsPage` mengelompokkan item ke Dasbor, Entri, Pengguna, serta Sistem.
+
+```mermaid
+flowchart TD
+  Login["Login berhasil"] --> MenuAPI["fetchMenu(signature)"]
+  MenuAPI --> Filter["Filter has_permission = true"]
+  Filter --> Settings["SettingsPage / Kelola"]
+  Settings --> Dashboard["Dasbor"]
+  Settings --> Entry["Entri"]
+  Settings --> Users["Pengguna"]
+  Settings --> System["Sistem"]
+  Entry --> EntryList["Pengawasan entri"]
+  Entry --> Trash["Sampah"]
+  Entry --> Reports["Laporan"]
+  Entry --> Discussion["Diskusi"]
+  Entry --> Files["Berkas"]
+  Users --> Accounts["Akun dan pengguna"]
+  Users --> Roles["Tipe pengguna"]
+  System --> Activity["Aktivitas"]
+  System --> Doodle["Doodle web/mobile"]
+```
+
+## Menu utama dan permission menu
+
+| Kelompok | Permission menu | Route |
+| --- | --- | --- |
+| Dasbor | `dasbor` | `/dasbor` |
+| Entri | `pengawasan_entri_list` | `/pengawasanEntri` |
+| Entri | `entri_sampah_list` | `/sampahEntri` |
+| Entri | `laporan_entri_list` | `/laporanEntri` |
+| Entri | `pengawasan_diskusi_list` | `/pengawasanDiskusi` |
+| Entri | `pengawasan_berkas_list` | `/pengawasanBerkas` |
+| Pengguna | `akun` | `/akun` |
+| Pengguna | `pengawasan_pengguna_list` | `/pengawasanPengguna` |
+| Pengguna | `pengguna_terblokir_list` | `/penggunaTerblokir` |
+| Pengguna | `tipe_pengguna_list` | `/pengawasanTipepengguna` |
+| Sistem | `aktivitas` | `/aktivitas` |
+| Sistem | `doodle_form` | `/pengawasanDoodle` |
+
+## Menu dan tindakan berbeda
+
+Izin untuk membuka menu bukan satu-satunya kontrol. Data pengawasan juga dapat membawa permission tindakan seperti `pengawasan_entri_sunting`, `pengawasan_entri_stat`, `bulk_import_entri`, `entri_sampah_lihat`, atau `entri_sampah_aktif`. UI menyembunyikan tindakan yang tidak diizinkan dan backend tetap menjadi sumber validasi akhir.
+
+```mermaid
+sequenceDiagram
+  participant UI as SettingsPage
+  participant Auth as AuthProvider
+  participant API as Backend
+  UI->>Auth: loadMenuItems()
+  Auth->>API: GET /menu dengan Signature
+  API-->>Auth: title, permission, has_permission
+  Auth->>Auth: Simpan item yang diizinkan
+  Auth-->>UI: Bangun kelompok menu
+  UI->>API: Request data halaman CMS
+  API-->>UI: Data dan permission tindakan
+  UI->>UI: Render tombol sesuai permission
+```
+
+## Modul CMS
+
+| Halaman | Cakupan |
+| --- | --- |
+| [Dasbor](./dasbor/) | Statistik, aktivitas, ranking, info admin, serta shortcut laporan. |
+| [Pengawasan entri](./pengawasan-entri/) | Cari/filter, lihat, sunting, statistik, status, koleksi, import dan export. |
+| [Sampah entri](./sampah-entri/) | Meninjau data terhapus dan tindakan lihat/aktifkan sesuai akses. |
+| [Laporan entri](./laporan-entri/) | Daftar laporan, detail, dan penyelesaian laporan. |
+| [Diskusi](./diskusi/) | Meninjau diskusi entri dan menghapus pesan sesuai akses. |
+| [Berkas](./berkas/) | Navigasi koleksi/folder, cari, detail, sunting metadata, unduh, hapus. |
+| [Pengguna dan peran](./pengguna-peran/) | Pengawasan pengguna, blokir, akun, tipe pengguna, permission, reset password. |
+| [Doodle](./doodle/) | Doodle web/mobile spesifik dan random; tambah, edit, status, aksi tombol. |
+| [Aktivitas dan akun](./aktivitas-akun/) | Log aktivitas sistem, profil admin, statistik akun, dan pengelolaan informasi. |
+
+<MermaidEnhancer />

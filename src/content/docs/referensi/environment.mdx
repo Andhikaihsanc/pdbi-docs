@@ -1,0 +1,25 @@
+---
+title: Environment dan konfigurasi
+description: Mengatur domain API melalui dart-define dan memahami nilai konfigurasi aplikasi.
+---
+
+`AppConfig.apiDomain` membaca `API_DOMAIN` melalui `String.fromEnvironment`. Bila tidak diberikan, source memakai default `http://api.budaya-indonesia.org`. Nilai header aplikasi dibentuk oleh `AppConfig.appApi` dari byte tertransformasi pada source.
+
+## Contoh override domain
+
+```bash
+flutter run --dart-define=API_DOMAIN=https://host-api-yang-digunakan
+flutter build appbundle --release --dart-define=API_DOMAIN=https://host-api-yang-digunakan
+```
+
+Ganti nilai contoh dengan domain lingkungan yang memang disediakan. `--dart-define` saat build harus sama dengan lingkungan backend yang dituju.
+
+| Nilai | Sumber | Penggunaan |
+| --- | --- | --- |
+| `API_DOMAIN` | `--dart-define` atau default `AppConfig` | Base URL service API. |
+| `AppConfig.appApi` | Byte tertransformasi di source | Header `App-Api` pada request. |
+| `signature` | Respons login dan penyimpanan lokal | Header sesi `App-Sign` pada operasi authenticated. |
+
+Transformasi byte bukan penyimpanan rahasia server. Jangan menaruh password, signing key, atau kredensial sensitif dalam aplikasi mobile dan jangan mencetak nilai header ke log.
+
+**Sumber:** `lib/utils/app_config.dart`, `lib/utils/api_service.dart`, `lib/utils/api_service_public.dart`, `README.md`.

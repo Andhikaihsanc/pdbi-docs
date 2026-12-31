@@ -1,0 +1,8 @@
+<div class="pdbi-shot-gallery"><slot /></div>
+
+<style>
+  .pdbi-shot-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 13rem), 14.375rem)); align-items:start; gap:1rem; margin:1.25rem 0 1.75rem; }
+  .pdbi-shot-gallery :global(.pdbi-shot) { width:100%; max-width:14.375rem; margin:0; }
+  @media (max-width: 40rem) { .pdbi-shot-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; } }
+  @media (max-width: 22rem) { .pdbi-shot-gallery { grid-template-columns:1fr; } }
+</style>
