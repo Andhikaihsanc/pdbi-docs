@@ -3,7 +3,6 @@ title: CMS dan Kelola
 description: Peta modul admin, alur permission, dan hubungan route CMS PDBI.
 ---
 
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 Area **Kelola** tidak menampilkan daftar menu statis. Setelah login, `AuthProvider` mengambil `/menu`, mempertahankan item dengan `has_permission == true`, dan `SettingsPage` mengelompokkan item ke Dasbor, Entri, Pengguna, serta Sistem.
 
@@ -77,4 +76,3 @@ sequenceDiagram
 | [Doodle](./doodle/) | Doodle web/mobile spesifik dan random; tambah, edit, status, aksi tombol. |
 | [Aktivitas dan akun](./aktivitas-akun/) | Log aktivitas sistem, profil admin, statistik akun, dan pengelolaan informasi. |
 
-<MermaidEnhancer />

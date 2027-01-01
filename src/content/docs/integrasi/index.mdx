@@ -3,7 +3,6 @@ title: Integrasi
 description: Peta koneksi API PDBI, layanan media, kapabilitas perangkat, iklan, dan pembelian.
 ---
 
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 PDBI menghubungkan UI Flutter ke API publik dan layanan CMS, lalu menggunakan plugin Flutter untuk fitur perangkat. Batas integrasi utama berada pada `api_service_public.dart`, `api_service.dart`, `AppConfig`, serta helper monetisasi.
 
@@ -28,4 +27,3 @@ flowchart TD
 
 Kredensial konfigurasi tidak ditulis ke dokumentasi. Server tetap harus memvalidasi sesi dan permission; nilai yang disertakan aplikasi mobile tidak boleh dianggap rahasia server.
 
-<MermaidEnhancer />

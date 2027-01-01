@@ -11,6 +11,13 @@ export default defineConfig({
       locales: { root: { label: 'Indonesia', lang: 'id' } },
       defaultLocale: 'root',
       customCss: ['./src/styles/custom.css'],
+      expressiveCode: false,
+      head: [
+        {
+          tag: 'script',
+          attrs: { type: 'module', src: '/mermaid-init.js' },
+        },
+      ],
       logo: { src: './src/assets/logo-pdbi.png', alt: 'Budaya Indonesia', replacesTitle: true },
       sidebar: [
         { label: 'Mulai', items: [
@@ -36,8 +43,7 @@ export default defineConfig({
             { label: 'Profil dan pengaturan', link: '/akun/profil/' },
             { label: 'Peta dan provinsi', link: '/fitur/peta-dan-provinsi/' },
             { label: 'Entri terbaru dan pilihan', link: '/fitur/daftar-entri/' },
-            { label: 'Detail dan media entri', link: '/jelajahi/detail-entri/' },
-            { label: 'Media dan berkas entri', link: '/fitur/media-entri/' },
+            { label: 'Detail, media, dan berkas entri', link: '/jelajahi/detail-entri/' },
           ] },
         ] },
         { label: 'CMS / Kelola', items: [

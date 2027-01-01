@@ -3,7 +3,6 @@ title: Penanganan error
 description: Membaca loading, error server, empty state, dan kegagalan integrasi dengan benar.
 ---
 
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 API service PDBI tidak memakai satu bentuk error universal. Sebagian operasi melempar exception, sebagian mengembalikan object error atau daftar kosong. UI perlu memahami kontrak fungsi sebelum memutuskan bahwa kosong berarti tidak ada data.
 
@@ -30,4 +29,3 @@ Jangan tampilkan payload sensitif pada snackbar/log. Pada operasi perubahan data
 
 **Sumber:** halaman `lib/pages/`, `lib/widgets/`, `lib/utils/api_service.dart`, `lib/utils/api_service_public.dart`.
 
-<MermaidEnhancer />

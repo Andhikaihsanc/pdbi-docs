@@ -3,7 +3,6 @@ title: Arsitektur aplikasi
 description: Hubungan route Flutter, provider, layanan API, model, dan penyimpanan lokal.
 ---
 
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 PDBI adalah aplikasi Flutter. UI berada di `pages/` dan `widgets/`, state lintas layar terutama memakai Provider, pemanggilan backend dikelompokkan dalam dua service, dan respons JSON dipetakan ke model Dart.
 
@@ -51,4 +50,3 @@ Pola repository terpisah belum digunakan. Sebagian halaman memanggil fungsi serv
 
 `AuthProvider.login` saat ini memanggil `debugPrint` untuk `signature` dan `refresh_token`. Nilai session sebaiknya tidak dicetak ke log, termasuk pada build debug yang mungkin dikumpulkan dari perangkat. Dokumentasi ini sengaja tidak menyalin nilai token.
 
-<MermaidEnhancer />

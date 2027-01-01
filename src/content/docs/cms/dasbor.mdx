@@ -4,7 +4,6 @@ description: Struktur data dan tindakan yang tersedia pada dashboard admin.
 ---
 
 import Screenshot from '../../../components/Screenshot.astro';
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 `DasborPage` memuat dashboard dan aktivitas sistem secara paralel setelah halaman dibuka. Kedua request memakai signature aktif. Jika tidak ada signature, halaman berhenti pada state tanpa data.
 
@@ -44,4 +43,3 @@ Info panel dapat dibuka melalui bottom sheet edit jika `info_admin_panel_edit` b
 
 **Sumber:** `lib/pages/dasbor_page.dart`, `lib/utils/api_service.dart`, `lib/models/card_aktivitas_model.dart`, `lib/widgets/stat_entri_chart.dart`, `lib/widgets/stat_situs_chart.dart`.
 
-<MermaidEnhancer />

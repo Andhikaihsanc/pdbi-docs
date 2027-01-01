@@ -3,7 +3,6 @@ title: API dan layanan data
 description: Batas layanan API publik dan authenticated/CMS beserta endpoint utama.
 ---
 
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 Request dibentuk di `lib/utils/api_service_public.dart` dan `lib/utils/api_service.dart`. Keduanya menggunakan `API_DOMAIN` dan header `App-Api`; operasi authenticated menambahkan `App-Sign` dengan signature session.
 
@@ -57,4 +56,3 @@ Service memiliki pola error yang tidak sepenuhnya seragam: sebagian melempar exc
 
 **Sumber:** `lib/utils/api_service.dart`, `lib/utils/api_service_public.dart`, `lib/utils/app_config.dart`, model dalam `lib/models/`.
 
-<MermaidEnhancer />

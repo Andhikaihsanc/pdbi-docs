@@ -7,12 +7,12 @@ Menu Kelola dimuat setelah sesi tersedia. `AuthProvider` meminta menu dari backe
 
 ```mermaid
 flowchart TD
-  Login[Signature sesi] --> Menu[fetchMenu]
-  Menu --> Allowed[Filter has_permission]
-  Allowed --> Nav[Menu Kelola]
-  Nav --> Page[Halaman CMS]
-  Page --> Actions[Permission tindakan dari data]
-  Actions --> UI[Tampilkan aksi yang diizinkan]
+  Login["Sesi login"] --> Menu["Muat menu CMS"]
+  Menu --> Filter["Filter permission"]
+  Filter --> Nav["Menu Kelola"]
+  Nav --> Page["Halaman CMS"]
+  Page --> Actions["Aksi yang diizinkan"]
+  Actions --> UI["Tampilkan aksi"]
 ```
 
 ## Jenis izin

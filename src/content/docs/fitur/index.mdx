@@ -3,7 +3,6 @@ title: Peta fitur
 description: Hubungan alur publik, akun, pengiriman entri, dan pengelolaan CMS.
 ---
 
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 PDBI mempunyai alur penjelajahan publik, kontribusi oleh pengguna login, dan operasi CMS berdasarkan permission. Bagan ini menunjukkan alur utama, sementara detail tiap halaman ada di bagian sidebar.
 
@@ -47,7 +46,7 @@ Pergantian login mengubah daftar tab tanpa mengganti konsep shell aplikasi. Tab 
 | --- | --- |
 | Beranda dan eksplorasi | [Beranda](/jelajahi/beranda/), [Cari entri](/jelajahi/cari-entri/), [Tambah entri](/akun/membuat-entri/), [Markah](/akun/markah/), dan [Kelola](/kelola/). |
 | Wilayah dan daftar | [Peta dan provinsi](./peta-dan-provinsi/), [Entri terbaru dan pilihan](./daftar-entri/). |
-| Detail konten | [Detail entri](/jelajahi/detail-entri/), [Media dan berkas](./media-entri/). |
+| Detail konten | [Detail, media, dan berkas entri](/jelajahi/detail-entri/). |
 | Akun dan kontribusi | [Masuk dan daftar](/akun/masuk-daftar/), [Lupa kata sandi](./lupa-kata-sandi/), [Menyunting entri](./sunting-entri/), dan [Profil](/akun/profil/). |
 | CMS | Peta modul dan permission tersedia pada [panduan CMS](/cms/). |
 
@@ -55,4 +54,3 @@ Pergantian login mengubah daftar tab tanpa mengganti konsep shell aplikasi. Tab 
 
 `AuthProvider` menyimpan state sesi dan daftar menu. Service API mengirimkan data. Model seperti `PagedEntries`, `DetailEntriModel`, `PagedEntriPengawasan`, dan `DoodleResponse` memetakan response yang digunakan di UI. Integrasi media, peta, iklan, serta premium dijelaskan pada [Integrasi](/integrasi/).
 
-<MermaidEnhancer />

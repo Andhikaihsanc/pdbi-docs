@@ -1,14 +1,13 @@
 ---
-title: Detail entri
-description: Membaca metadata, deskripsi, media, berkas, diskusi, dan tindakan pada entri.
+title: Detail entri, media, dan berkas
+description: Membaca isi entri budaya, membuka media dan dokumen, berdiskusi, serta memakai tindakan yang tersedia.
 ---
 
 import Screenshot from '../../../components/Screenshot.astro';
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
-Halaman detail adalah tampilan lengkap satu entri budaya. Contoh di bawah memperlihatkan **Ukiran Singa Batak** beserta kategori, daerah, kontributor, deskripsi, media, dan bagian diskusi.
+Halaman detail adalah tampilan lengkap satu entri budaya. Contoh di bawah memperlihatkan **Ukiran Singa Batak** beserta kategori, daerah, kontributor, deskripsi, galeri media, dan bagian diskusi.
 
-<Screenshot src="detail-entri-mobile.png" alt="Detail entri Ukiran Singa Batak" caption="Detail menampilkan metadata, deskripsi, media, aksi markah, laporan, sunting, dan diskusi." />
+<Screenshot src="detail-entri-mobile.png" alt="Detail entri Ukiran Singa Batak pada aplikasi Budaya Indonesia" caption="Detail entri menampilkan kategori, lokasi, markah, deskripsi, galeri foto, dan formulir diskusi." />
 
 ## Membaca isi halaman
 
@@ -36,12 +35,26 @@ Ikon **Markah** menyimpan atau menghapus entri pada daftar akun. Statusnya mengi
 
 ## Media dan diskusi
 
-Ketuk media untuk membuka viewer yang sesuai dengan jenisnya, misalnya gambar, video, audio, atau dokumen. Ketersediaan bergantung pada lampiran entri. Bagian diskusi berada dalam konteks entri yang sama; pesan yang dikirim dapat ditinjau melalui modul CMS Diskusi.
+Ketuk media untuk membuka viewer yang sesuai dengan jenis atau URL lampiran. Aplikasi mendukung gambar, audio, video, YouTube, dan PDF. Tidak setiap entri memiliki semua tipe lampiran. Bagian diskusi berada dalam konteks entri yang sama; pesan yang dikirim dapat ditinjau melalui modul CMS Diskusi.
+
+## Viewer media dan berkas
+
+```mermaid
+flowchart TD
+  Detail["Halaman detail"] --> Lampiran["Lampiran dari model entri"]
+  Lampiran --> Jenis{"Jenis media"}
+  Jenis -->|Gambar| Gambar["Viewer gambar dan galeri"]
+  Jenis -->|Audio| Audio["Pemutar audio"]
+  Jenis -->|Video| Video["Pemutar video"]
+  Jenis -->|YouTube| Youtube["YouTube player"]
+  Jenis -->|PDF| Pdf["Viewer PDF"]
+  Jenis -->|Lainnya| Eksternal["Buka sesuai dukungan"]
+```
+
+Kontrol audio dan video digunakan untuk memulai atau menghentikan playback. Jika viewer gagal memuat, periksa koneksi dan ketersediaan URL file. Berkas yang dipilih saat membuat entri berbeda dari viewer ini: form kontribusi memakai picker atau kamera, sedangkan halaman detail membaca lampiran yang sudah tersimpan pada entri.
 
 ## Sunting entri
 
 Tindakan sunting hanya tersedia jika status akun dan permission mengizinkannya. Perubahan masuk ke form sunting; tampilan dan field dapat bergantung pada tipe entri.
 
-**Sumber implementasi:** `lib/widgets/detail_entri_page.dart`, `lib/models/detail_entri_model.dart`, `lib/widgets/panel_diskusi_bottom_sheet.dart`, `lib/widgets/formulir_laporan_bottom_sheet.dart`, `lib/utils/api_service.dart`.
-
-<MermaidEnhancer />
+**Sumber implementasi:** `lib/widgets/detail_entri_page.dart`, `lib/models/detail_entri_model.dart`, `lib/widgets/panel_diskusi_bottom_sheet.dart`, `lib/widgets/formulir_laporan_bottom_sheet.dart`, `lib/widgets/camera_media_capture_page.dart`, `lib/pages/private/create_entry_page.dart`, `lib/utils/api_service.dart`, dan `pubspec.yaml`.

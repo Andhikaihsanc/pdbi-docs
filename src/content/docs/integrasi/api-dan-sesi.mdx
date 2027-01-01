@@ -3,7 +3,6 @@ title: API dan sesi
 description: Memahami pemisahan API publik dan terautentikasi, header request, signature, dan parsing response.
 ---
 
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 `api_service_public.dart` menangani data yang dapat dibuka tanpa login, sedangkan `api_service.dart` menyediakan operasi akun, markah, kontribusi, dan CMS. `AppConfig` memasok domain API dan nilai `App-Api`; operasi yang memerlukan akun mengirim `App-Sign` dari signature sesi.
 
@@ -36,4 +35,3 @@ Service mengubah JSON menjadi model Dart pada area yang memiliki model, misalnya
 
 **Sumber:** `lib/utils/api_service_public.dart`, `lib/utils/api_service.dart`, `lib/utils/app_config.dart`, `lib/utils/auth_provider.dart`.
 
-<MermaidEnhancer />

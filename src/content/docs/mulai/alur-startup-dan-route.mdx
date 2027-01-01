@@ -3,7 +3,6 @@ title: Alur startup
 description: Urutan pemeriksaan terms, onboarding, session, dan inisialisasi plugin.
 ---
 
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 Saat bootstrap, aplikasi membaca beberapa nilai lokal sebelum membangun `MaterialApp`. Arah awal dipilih dari persetujuan, onboarding, dan validitas waktu session.
 
@@ -38,4 +37,3 @@ flowchart TD
 
 Login berhasil menyimpan `signature` dan `expired`, memuat daftar menu CMS, lalu mengubah tab yang tersedia. Logout membersihkan session dan kembali ke mode publik.
 
-<MermaidEnhancer />

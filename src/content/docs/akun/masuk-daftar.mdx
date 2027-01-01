@@ -5,7 +5,6 @@ description: Alur membuat akun, masuk, captcha pendaftaran, sesi, pemulihan kata
 
 import Screenshot from '../../../components/Screenshot.astro';
 import ScreenshotGallery from '../../../components/ScreenshotGallery.astro';
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 Autentikasi menghubungkan formulir akun dengan sesi aplikasi. Pengunjung membuka **Kelola → Masuk** untuk login, atau memilih **Daftar** dari halaman Masuk. Setelah login berhasil, aplikasi menyimpan signature dan masa berlaku sesi, memuat menu sesuai permission, lalu kembali ke Beranda.
 
@@ -88,4 +87,3 @@ flowchart LR
 
 **Sumber implementasi:** `lib/pages/public/authPage/login_page.dart`, `register_page.dart`, `forgot_password_page.dart`, `lib/utils/auth_provider.dart`, `lib/utils/api_service_public.dart`.
 
-<MermaidEnhancer />

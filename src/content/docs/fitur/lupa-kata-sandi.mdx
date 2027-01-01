@@ -3,7 +3,6 @@ title: Lupa dan perbarui kata sandi
 description: Meminta bantuan kata sandi menggunakan email dan captcha, serta memahami layar perbaruan kata sandi.
 ---
 
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 Halaman **Lupa Kata Sandi** dibuka dari tautan di layar Masuk. Pengguna memasukkan email dan jawaban captcha; aplikasi meminta captcha beserta token dari API, lalu mengirim permintaan bantuan. UI menampilkan pesan untuk memeriksa email jika server mengembalikan hasil berhasil.
 
@@ -43,4 +42,3 @@ Aplikasi juga memiliki `UpdatePasswordPage` dengan field kata sandi baru dan kon
 
 **Sumber:** `lib/pages/public/authPage/forgot_password_page.dart`, `update_password_page.dart`, `lib/utils/api_service_public.dart`, `lib/pages/navigator/manage_navigator.dart`.
 
-<MermaidEnhancer />

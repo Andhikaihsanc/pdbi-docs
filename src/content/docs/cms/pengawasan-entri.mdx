@@ -4,7 +4,6 @@ description: Alur pemeriksaan, penyuntingan, status, statistik, import, dan expo
 ---
 
 import Screenshot from '../../../components/Screenshot.astro';
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 `PengawasanEntriPage` mengambil hasil berpaginasi melalui `fetchPengawasanEntri`. Data halaman membawa daftar entri dan permission tindakan. Dari daftar, route dapat membuka detail CMS, statistik, atau formulir sunting.
 
@@ -42,4 +41,3 @@ Import memakai `/cms/entry/import`; template memakai `/cms/entry/download-templa
 
 **Sumber:** `lib/pages/pengawasan_entri_page.dart`, `lib/widgets/pengawasan_entri_bottom_sheet.dart`, `lib/widgets/import_entri_bottom_sheet.dart`, `lib/pages/lihat_entri_page.dart`, `lib/pages/sunting_entri_page.dart`, `lib/pages/stat_entri_page.dart`, `lib/utils/api_service.dart`.
 
-<MermaidEnhancer />

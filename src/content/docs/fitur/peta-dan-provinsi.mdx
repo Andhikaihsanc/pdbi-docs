@@ -4,7 +4,6 @@ description: Cara peta beranda dibangun dari GeoJSON dan data warna provinsi, se
 ---
 
 import Screenshot from '../../../components/Screenshot.astro';
-import MermaidEnhancer from '../../../components/MermaidEnhancer.astro';
 
 Peta beranda memperlihatkan bentuk provinsi di Indonesia. Batas wilayah berasal dari GeoJSON lokal, sedangkan warna peta dimuat dari API. Peta ini merupakan navigasi data budaya berdasarkan provinsi; implementasi tersebut tidak menggunakan GPS perangkat.
 
@@ -33,4 +32,3 @@ Peta dapat menunggu request warna walaupun bentuk GeoJSON sudah tersedia. Periks
 
 **Sumber:** `lib/pages/public/home_page.dart`, `lib/widgets/prov_bottom_sheet.dart`, `lib/widgets/province_list_widget.dart`, `lib/utils/api_service_public.dart`, `assets/38 Provinsi Indonesia - Provinsi.json`.
 
-<MermaidEnhancer />
